@@ -1,0 +1,2938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PT UNGARAN SARI GARMENTS CONGOL — Production Control Center (Release v1.0)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(145deg, #eef4f9 0%, #f6faff 48%, #e9f1f8 100%);
+      color: #1e293b;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(203, 213, 225, 0.72);
+      box-shadow: 0 8px 24px -10px rgba(12, 45, 87, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-watermark {
+      position: absolute;
+      right: -28px;
+      bottom: -28px;
+      width: 112px;
+      height: 112px;
+      border-radius: 9999px;
+      pointer-events: none;
+      opacity: 0.42;
+    }
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.28); opacity: 0.6; }
+    }
+    .live-dot { animation: livePulse 1.8s ease-in-out infinite; }
+    @keyframes bump {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .counter-bump { animation: bump 0.22s ease-out; }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-panel { animation: modalIn 0.2s ease-out forwards; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      body { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+</style>
+  <meta name="theme-color" content="#0c2d57" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Prod Control" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+</head>
+<body class="antialiased selection:bg-sky-200 selection:text-sky-900 pb-10">
+
+  <div class="max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-7 py-4 sm:py-5 flex flex-col gap-5">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="glass-card rounded-3xl px-4 sm:px-8 py-4 sm:py-5 border border-slate-200/80 flex flex-col gap-4">
+      <div class="flex flex-col items-center justify-center text-center">
+        <div class="flex items-center justify-center w-full max-w-full">
+          <svg viewBox="0 0 900 156" class="w-full h-auto max-h-[260px]" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PT Ungaran Sari Garments Congol - Busana Apparel Group">
+            <path d="M16 134 C50 104, 72 58, 90 14 C86 52, 68 94, 38 126 Z" fill="#0c2d57"/>
+            <path d="M92 12 C100 50, 78 94, 104 114 C118 123, 138 111, 146 98 C134 124, 108 134, 88 119 C66 102, 76 50, 92 12 Z" fill="#f5b727"/>
+            <text x="166" y="58" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="900" letter-spacing="1.2" fill="#0c2d57">PT UNGARAN SARI GARMENTS</text>
+            <text x="166" y="106" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="900" letter-spacing="2.2" fill="#0c2d57">CONGOL</text>
+            <rect x="480" y="78" width="102" height="28" rx="14" fill="#0c2d57" fill-opacity="0.08"/>
+            <text x="531" y="96" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="1.6" fill="#0c2d57">EST. 1975</text>
+            <line x1="598" y1="80" x2="598" y2="104" stroke="#cbd5e1" stroke-width="2"/>
+            <text x="614" y="98" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="1.0" fill="#64748b">Busana Apparel Group</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-extrabold tracking-[0.12em] uppercase">
+            <span class="relative flex h-2 w-2">
+              <span class="live-dot absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            Live Monitoring
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0c2d57]/5 border border-[#0c2d57]/15 text-[#0c2d57] text-[11px] font-extrabold tracking-[0.12em] uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+            Sewing
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-[#0c2d57] text-[11px] font-extrabold uppercase tracking-wider">
+            Release v1.0
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-extrabold uppercase tracking-wider" title="Data saved locally in this browser">
+            <span id="storageStatusDot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+            <span id="storageStatusText">Local Mode</span>
+          </span>
+        </div>
+
+        <div class="inline-flex items-center justify-center p-1 rounded-full bg-slate-100/90 border border-slate-200 shadow-inner self-center">
+          <button type="button" data-mode="dashboard" class="mode-tab px-5 py-1.5 rounded-full text-xs font-extrabold transition">Main Dashboard</button>
+          <button type="button" data-mode="operator" class="mode-tab px-5 py-1.5 rounded-full text-xs font-bold transition">Line Leader / Admin Input</button>
+        </div>
+
+        <div class="flex flex-col items-center lg:items-end">
+          <div id="liveClock" class="text-2xl sm:text-3xl font-black tracking-tight text-slate-800 tabular-nums leading-none">00:00:00</div>
+          <div id="liveDate" class="text-[11px] font-bold tracking-[0.12em] text-slate-500 uppercase mt-1">MONDAY, 21 DECEMBER 2026</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== TAB 1: MAIN DASHBOARD ==================== -->
+    <main id="dashboardView" class="flex flex-col gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Tanggal Data</span>
+            <input id="dashDatePicker" type="date" class="text-xs font-extrabold text-[#0c2d57] bg-transparent focus:outline-none cursor-pointer" />
+          </div>
+          <button id="btnDashToday" type="button" class="px-3.5 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[#0c2d57] text-[11px] font-extrabold uppercase tracking-wider transition active:scale-95">Today</button>
+          <span id="dashDateStatusBadge" class="hidden px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider">Arsip Tanggal</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <button id="btnDashExport" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold bg-[#0c2d57] hover:bg-sky-900 text-white shadow-sm transition active:scale-95">
+              <span>Export</span>
+              <svg class="w-3.5 h-3.5 opacity-85" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="exportMenu" class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white border border-slate-200 shadow-xl p-2.5 z-40">
+              <div class="px-2 pb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Export Period</div>
+              <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200 mb-2">
+                <button type="button" data-export-period="daily" class="export-period-btn py-1 rounded-lg text-[10px] font-extrabold uppercase bg-[#0c2d57] text-white transition">Daily</button>
+                <button type="button" data-export-period="weekly" class="export-period-btn py-1 rounded-lg text-[10px] font-extrabold uppercase text-slate-600 hover:bg-white transition">Weekly</button>
+                <button type="button" data-export-period="monthly" class="export-period-btn py-1 rounded-lg text-[10px] font-extrabold uppercase text-slate-600 hover:bg-white transition">Monthly</button>
+              </div>
+              <div class="border-t border-slate-100 pt-1.5 flex flex-col gap-0.5">
+                <button id="btnExportPdf" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-rose-50 flex items-center gap-2.5 transition">
+                  <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                  <span>Export as PDF (2 Pages)</span>
+                </button>
+                <button id="btnExportXlsChart" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-sky-50 flex items-center gap-2.5 transition">
+                  <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+                  <span>Export Excel (.xls + Chart)</span>
+                </button>
+                <button id="btnExportCsv" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-emerald-50 flex items-center gap-2.5 transition">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span>Export as CSV (Raw Data)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+        <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
+          <div class="kpi-watermark bg-sky-200"></div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Daily Plan</div>
+          <div id="kpiPlan" class="text-3xl sm:text-4xl font-black text-[#0c2d57] tabular-nums mt-2 leading-none">0</div>
+          <div class="text-[10px] font-bold text-slate-500 mt-1.5">Total PCS Target</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
+          <div class="kpi-watermark bg-emerald-200"></div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Actual Output</div>
+          <div id="kpiActual" class="text-3xl sm:text-4xl font-black text-emerald-700 tabular-nums mt-2 leading-none">0</div>
+          <div id="kpiActualSub" class="text-[10px] font-bold text-slate-500 mt-1.5">PCS Produced (Cumulative)</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
+          <div class="kpi-watermark bg-rose-200"></div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Production Gap</div>
+          <div id="kpiGap" class="text-3xl sm:text-4xl font-black text-rose-600 tabular-nums mt-2 leading-none">0</div>
+          <div class="text-[10px] font-bold text-slate-500 mt-1.5">Remaining to Daily Plan</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
+          <div class="kpi-watermark bg-indigo-200"></div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Achievement</div>
+          <div id="kpiAchievement" class="text-3xl sm:text-4xl font-black text-indigo-700 tabular-nums mt-2 leading-none">0%</div>
+          <div class="text-[10px] font-bold text-slate-500 mt-1.5">vs Daily Target</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 relative overflow-hidden col-span-2 lg:col-span-1">
+          <div class="kpi-watermark bg-amber-200"></div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Overall Efficiency</div>
+          <div id="kpiEfficiency" class="text-3xl sm:text-4xl font-black text-emerald-700 tabular-nums mt-2 leading-none">0%</div>
+          <div class="text-[10px] font-bold text-slate-500 mt-1.5">Weighted Avg (Std 70%)</div>
+        </div>
+      </section>
+
+      <!-- Active Lines Grid -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm sm:text-base font-black text-slate-800 uppercase tracking-wider">Line Performance</h2>
+          <span id="activeLinesBadge" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-extrabold text-[#0c2d57]">0 Active Lines</span>
+        </div>
+        <div id="linesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+      </section>
+
+      <!-- Attention Panels -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-black uppercase tracking-wider text-rose-700">ATTENTION REQUIRED (MINUS FROM TARGET)</h3>
+            <span id="attCountBadge" class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black">0</span>
+          </div>
+          <div id="attentionContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-black uppercase tracking-wider text-amber-700">EFFICIENY HOURLY (&lt; 70% Std)</h3>
+            <span id="effCountBadge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[11px] font-black">0</span>
+          </div>
+          <div id="effAttentionContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </section>
+
+      <!-- Hourly & All Lines Performance Charts -->
+      <section class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">Hourly Production (All Lines)</h3>
+              <p class="text-[11px] font-semibold text-slate-500">output/hr vs target/hr</p>
+            </div>
+            <span id="hourlyActiveBadge" class="px-2.5 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase">Active: HR 1</span>
+          </div>
+          <div id="hourlyBarChart" class="pt-4"></div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">All Lines Performance</h3>
+              <div class="flex flex-wrap items-center gap-3 text-[10px] font-bold text-slate-500 mt-0.5">
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> EFF &ge; 70%</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span> EFF &lt; 70%</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded bg-slate-300"></span> Target</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
+                <button type="button" data-dash-period="daily" class="dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Daily</button>
+                <button type="button" data-dash-period="weekly" class="dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Weekly</button>
+                <button type="button" data-dash-period="monthly" class="dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Monthly</button>
+              </div>
+              <button id="btnOpenAllLinesPerf" type="button" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-sky-50 border border-slate-200 text-[10px] font-extrabold text-[#0c2d57] uppercase">Expand</button>
+            </div>
+          </div>
+          <div id="allLinesDashChart" class="pt-4"></div>
+        </div>
+      </section>
+
+      <!-- Efficiency Dashboard -->
+      <section class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">Efficiency Dashboard</h3>
+            <p id="effDashSubtitle" class="text-[11px] font-semibold text-slate-500">Weighted Average (Total Produced Mins &divide; Total Available Mins) &middot; Standard 70%</p>
+          </div>
+          <div class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200 self-start sm:self-auto">
+            <button type="button" data-eff-period="daily" class="eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Daily</button>
+            <button type="button" data-eff-period="weekly" class="eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Weekly</button>
+            <button type="button" data-eff-period="monthly" class="eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Monthly</button>
+          </div>
+        </div>
+        <div id="effDashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        <div id="effDashChart" class="pt-4"></div>
+      </section>
+    </main>
+
+    <!-- ==================== TAB 2: LINE LEADER / ADMIN INPUT ==================== -->
+    <section id="operatorView" class="hidden flex-col gap-5">
+      <div id="loginPanel" class="glass-card rounded-3xl p-6 sm:p-8 max-w-md w-full mx-auto flex flex-col gap-4">
+        <div class="text-center">
+          <h2 class="text-xl font-black text-[#0c2d57]">Line Leader / Admin Login</h2>
+          <p class="text-[11px] font-semibold text-slate-500 mt-1">Default Admin: <strong>admin.IE</strong> / PIN: <strong>1212</strong></p>
+        </div>
+        <form id="loginForm" class="flex flex-col gap-3">
+          <input id="loginUsername" type="text" placeholder="Username (e.g. admin.IE)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" required />
+          <input id="loginPin" type="password" maxlength="6" placeholder="PIN" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold tracking-widest text-center focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" required />
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-key="1" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">1</button>
+            <button type="button" data-key="2" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">2</button>
+            <button type="button" data-key="3" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">3</button>
+            <button type="button" data-key="4" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">4</button>
+            <button type="button" data-key="5" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">5</button>
+            <button type="button" data-key="6" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">6</button>
+            <button type="button" data-key="7" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">7</button>
+            <button type="button" data-key="8" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">8</button>
+            <button type="button" data-key="9" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">9</button>
+            <button type="button" id="btnPinClear" class="py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 font-extrabold text-xs text-rose-700">CLR</button>
+            <button type="button" data-key="0" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">0</button>
+            <button type="submit" class="py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 font-extrabold text-xs text-white">ENTER</button>
+          </div>
+          <div id="loginError" class="text-xs font-bold text-rose-600 text-center min-h-[16px]"></div>
+        </form>
+
+        <!-- Quick Demo Access Buttons -->
+        <div class="pt-3 border-t border-slate-200 flex flex-col gap-2">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 text-center">Akses Cepat Demo (1-Klik Langsung Masuk)</div>
+          <button type="button" data-quick-login="admin.IE" class="quick-login-btn w-full py-2.5 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs font-extrabold transition flex items-center justify-between">
+            <span>Admin IE (Akses Penuh)</span>
+            <span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px]">MASUK</span>
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-quick-login="ll.line1" class="quick-login-btn py-2 px-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[#0c2d57] text-[11px] font-extrabold transition">LINE 1 · Siti</button>
+            <button type="button" data-quick-login="ll.line2" class="quick-login-btn py-2 px-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[#0c2d57] text-[11px] font-extrabold transition">LINE 2 · Budi</button>
+            <button type="button" data-quick-login="ll.line3" class="quick-login-btn py-2 px-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[#0c2d57] text-[11px] font-extrabold transition">LINE 3 · Dewi</button>
+            <button type="button" data-quick-login="ll.line4" class="quick-login-btn py-2 px-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[#0c2d57] text-[11px] font-extrabold transition">LINE 4 · Agus</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="workspacePanel" class="hidden flex-col gap-5">
+        <div id="pastDateWarningBanner" class="hidden rounded-2xl bg-amber-50 border-2 border-amber-300 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-amber-900">
+          <div class="flex items-center gap-2.5 text-xs font-extrabold">
+            <span class="w-6 h-6 rounded-full bg-amber-400 text-amber-950 flex items-center justify-center font-black shrink-0">!</span>
+            <span>Peringatan: Anda sedang melihat <u>data tanggal lampau (<span id="pastDateWarningText"></span>)</u>. Hati-hati sebelum mengubah atau mereset data arsip.</span>
+          </div>
+          <button id="btnBannerBackToday" type="button" class="px-3 py-1 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-extrabold uppercase tracking-wider transition">Kembali ke Hari Ini</button>
+        </div>
+        <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div id="sessionAvatar" class="w-10 h-10 rounded-full bg-[#0c2d57] text-white font-black text-sm flex items-center justify-center">IE</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="sessionUserName" class="text-sm font-black text-slate-800">Admin IE</span>
+                <span id="sessionRoleBadge" class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-extrabold">ADMIN IE</span>
+              </div>
+              <div id="sessionLineText" class="text-[11px] font-semibold text-slate-500">Full Access</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnActivateDualStyle" type="button" class="px-3.5 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-extrabold text-[#0c2d57] transition">+ Pecah Line (Dual-Style A/B)</button>
+            <button id="btnOpenAccounts" type="button" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">Manage Accounts</button>
+            <button id="btnLogout" type="button" class="px-3.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-xs font-extrabold text-rose-700">Logout</button>
+          </div>
+        </div>
+
+        <div id="adminLineBar" class="hidden glass-card rounded-2xl p-3 overflow-x-auto no-scrollbar">
+          <div id="adminLinePills" class="flex items-center gap-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 glass-card rounded-2xl p-5 flex flex-col gap-4">
+            <div id="lineSubSwitchBar" class="hidden flex flex-wrap items-center gap-2 pb-2 border-b border-slate-200/80"></div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 id="opLineTitle" class="text-2xl font-black text-slate-800">LINE 1</h3>
+                <p id="opLineMeta" class="text-xs font-semibold text-slate-500 mt-0.5"></p>
+              </div>
+              <span id="opStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-emerald-100 text-emerald-700">Complete</span>
+            </div>
+
+            <div class="flex items-baseline gap-2">
+              <span id="opActualCount" class="text-5xl font-black text-[#0c2d57] tabular-nums leading-none">0</span>
+              <span id="opTargetCount" class="text-base font-bold text-slate-400 tabular-nums">/ 0 PCS</span>
+            </div>
+
+            <div>
+              <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
+                <div id="opProgressBar" class="h-full rounded-full transition-all duration-300 bg-emerald-500" style="width:0%"></div>
+              </div>
+              <div class="flex items-center justify-between text-xs font-extrabold mt-1.5">
+                <span id="opGapText" class="text-slate-600 tabular-nums">Gap: 0 PCS</span>
+                <span id="opAchievedPct" class="text-[#0c2d57] tabular-nums">0%</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center">
+                <div class="text-[10px] font-bold uppercase text-slate-400">Target / Hr</div>
+                <div id="opTargetPerHour" class="text-lg font-black text-slate-800 tabular-nums">0</div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center">
+                <div id="opPresentLabel" class="text-[10px] font-bold uppercase text-slate-400">Target (HR 1)</div>
+                <div id="opPresentTarget" class="text-lg font-black text-[#0c2d57] tabular-nums">0</div>
+              </div>
+              <div id="opVarianceBox" class="rounded-xl border p-2.5 text-center bg-emerald-50 border-emerald-200 text-emerald-700">
+                <div class="text-[10px] font-bold uppercase opacity-75">Variance</div>
+                <div id="opVarianceVal" class="text-lg font-black tabular-nums">0</div>
+              </div>
+            </div>
+
+            <!-- Selector Jam Input (untuk antisipasi lupa input) -->
+            <div class="rounded-2xl bg-slate-50/90 border border-slate-200 p-3 flex flex-col gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Pilih Jam Input (Output Jam Terpilih)</span>
+                <span id="opSelectedHourRange" class="px-2.5 py-0.5 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold tabular-nums">HR 1 · 07:00 - 08:00</span>
+              </div>
+              <div id="opHourPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+            </div>
+
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-2">
+              <button type="button" data-delta="-5" class="op-delta-btn py-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-black text-sm">-5</button>
+              <button type="button" data-delta="-1" class="op-delta-btn py-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-black text-sm">-1</button>
+              <button type="button" data-delta="1" class="op-delta-btn py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-sm">+1</button>
+              <button type="button" data-delta="5" class="op-delta-btn py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-sm">+5</button>
+              <button type="button" data-delta="10" class="op-delta-btn py-3 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white font-black text-sm shadow-sm">+10</button>
+              <button type="button" data-delta="20" class="op-delta-btn py-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-black text-sm shadow-sm">+20</button>
+              <button type="button" data-delta="25" class="op-delta-btn py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow-sm">+25</button>
+              <button type="button" data-delta="30" class="op-delta-btn py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-black text-sm shadow-sm">+30</button>
+              <button id="btnResetLine" type="button" class="col-span-3 sm:col-span-2 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs uppercase">Reset Output</button>
+              <button id="btnDeleteLine" type="button" class="hidden col-span-3 sm:col-span-2 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs uppercase shadow-sm">Delete Line</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <form id="lineInfoForm" class="glass-card rounded-2xl p-4 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-black uppercase tracking-wider text-slate-700">Line Information</h4>
+                <button id="btnToggleEditLineInfo" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-[11px] font-extrabold uppercase">Edit Info</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Buyer</span><input id="editBuyer" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Style</span><input id="editStyle" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Line Leader</span><input id="editLeader" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">MP</span><input id="editMp" type="number" min="1" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">SMV</span><input id="editSmv" type="text" inputmode="decimal" placeholder="e.g. 14,5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Daily Target (Auto 70%)</span><input id="editTarget" type="number" min="1" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Work Hours (e.g. 8,5)</span><input id="editWh" type="text" inputmode="decimal" placeholder="e.g. 8.5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Mulai Jam Ke-</span><input id="editStartHr" type="text" inputmode="decimal" placeholder="e.g. 1 atau 5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Sampai Jam Ke-</span><input id="editEndHr" type="text" inputmode="decimal" placeholder="e.g. 8 atau 8.5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+              </div>
+              <button id="btnSaveLineInfo" type="submit" class="hidden w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold uppercase">Save Changes</button>
+            </form>
+
+            <div class="glass-card rounded-2xl p-4 flex flex-col gap-2">
+              <h4 class="text-xs font-black uppercase tracking-wider text-slate-700">Recent Activity</h4>
+              <div id="opActivityLog" class="flex flex-col gap-1.5 max-h-56 overflow-y-auto no-scrollbar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PERFORMANCE MODAL ==================== -->
+  <div id="perfModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-3 sm:p-5">
+    <div class="modal-panel bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p id="perfModalSub" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400"></p>
+          <h3 id="perfModalTitle" class="text-xl font-black text-[#0c2d57]">Performance</h3>
+        </div>
+        <button id="btnClosePerfModal" type="button" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">Close</button>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="perfModalPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+        <div class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
+          <button type="button" data-pm-period="daily" class="pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase">Daily</button>
+          <button type="button" data-pm-period="weekly" class="pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase">Weekly</button>
+          <button type="button" data-pm-period="monthly" class="pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase">Monthly</button>
+        </div>
+      </div>
+      <div id="perfModalKpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+        <div id="perfChartCaption" class="text-[11px] font-bold text-slate-500 mb-3"></div>
+        <div id="perfModalChart"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ACCOUNTS MODAL (WITH ADMIN SWAP/REASSIGN) ==================== -->
+  <div id="accountsModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-3xl w-full max-w-xl p-5 sm:p-6 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-black text-[#0c2d57]">Manage Accounts</h3>
+          <p class="text-[11px] font-semibold text-slate-500">Admin can swap or reassign lines across all Line Leaders.</p>
+        </div>
+        <button id="btnCloseAccountsModal" type="button" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">Close</button>
+      </div>
+      <div id="accountsList" class="flex flex-col gap-2 max-h-60 overflow-y-auto pr-1"></div>
+      <form id="createAccountForm" class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200">
+        <input id="newAccUser" type="text" placeholder="Username / ID" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" required />
+        <input id="newAccPin" type="text" maxlength="6" placeholder="PIN" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" required />
+        <input id="newAccName" type="text" placeholder="Full Name" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" required />
+        <select id="newAccRole" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#0c2d57] bg-white">
+          <option value="operator">Line Leader</option>
+          <option value="admin">Admin IE</option>
+        </select>
+        <div id="accFormError" class="col-span-2 text-[11px] font-bold text-rose-600 min-h-[14px]"></div>
+        <button type="submit" class="col-span-2 py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase transition">Add Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== RESET CONFIRMATION MODAL (2-STEP) ==================== -->
+  <div id="resetConfirmModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl flex flex-col gap-4 text-center">
+      <div class="mx-auto w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-black text-xl">!</div>
+      <div>
+        <h3 class="text-lg font-black text-slate-800">Confirm Reset Output</h3>
+        <p id="resetConfirmText" class="text-xs font-semibold text-slate-500 mt-1">Output for this line on the active date will be reset to 0 PCS.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="btnCancelReset" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold uppercase transition">Cancel</button>
+        <button id="btnConfirmReset" type="button" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold uppercase transition">Reset to 0</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DELETE LINE CONFIRMATION MODAL (2-STEP) ==================== -->
+  <div id="deleteLineModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl flex flex-col gap-4 text-center">
+      <div class="mx-auto w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-black text-xl">&times;</div>
+      <div>
+        <h3 class="text-lg font-black text-slate-800">Confirm Delete Line</h3>
+        <p id="deleteLineText" class="text-xs font-semibold text-slate-500 mt-1">This line and its output on the active date will be permanently removed.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="btnCancelDeleteLine" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold uppercase transition">Cancel</button>
+        <button id="btnConfirmDeleteLine" type="button" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold uppercase transition">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FIRST-LOGIN / CREATE LINE SETUP MODAL ==================== -->
+  <div id="firstLoginSetupModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-black text-[#0c2d57]">Create / Setup Line</h3>
+          <p class="text-[11px] font-semibold text-slate-500">Enter your line name and initial target details.</p>
+        </div>
+        <button id="btnCloseLineSetupModal" type="button" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">Close</button>
+      </div>
+      <form id="firstLoginSetupForm" class="grid grid-cols-2 gap-2.5 text-xs">
+        <label class="col-span-2 flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Line Name (e.g. LINE 1)</span>
+          <input id="setupLineInput" type="text" placeholder="e.g. LINE 1" class="px-3 py-2 rounded-xl border border-slate-300 font-extrabold text-[#0c2d57] uppercase bg-white focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" required />
+        </label>
+        <label class="col-span-2 flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Buyer</span>
+          <input id="setupBuyer" type="text" placeholder="e.g. H&amp;M" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
+        </label>
+        <label class="col-span-2 flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Style</span>
+          <input id="setupStyle" type="text" placeholder="e.g. PO-1042" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">MP (Operators)</span>
+          <input id="setupMp" type="number" min="1" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">SMV</span>
+          <input id="setupSmv" type="text" inputmode="decimal" placeholder="e.g. 14.5" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Daily Target (Auto 70%)</span>
+          <input id="setupTarget" type="number" min="1" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Work Hours (e.g. 8,5)</span>
+          <input id="setupWh" type="text" inputmode="decimal" placeholder="e.g. 8.5" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
+        </label>
+        <button type="submit" class="col-span-2 mt-1 py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase transition">Save &amp; Start Input</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-2xl bg-[#0c2d57] text-white text-xs font-extrabold shadow-xl opacity-0 translate-y-2 transition-all duration-200 pointer-events-none">
+    <span id="toastMsg">Done</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==================== RELEASE CONSTANTS (LOCAL ONLY) ====================
+      const RELEASE_STORAGE_KEY = 'pt_usg_congol_release_v1';
+
+      const INITIAL_ACCOUNTS = [
+        { username: 'admin.IE', pin: '1212', name: 'Admin IE', role: 'admin', assignedLine: null },
+        { username: 'll.line1', pin: '1111', name: 'Siti Rahma', role: 'operator', assignedLine: 'LINE 1' },
+        { username: 'll.line2', pin: '2222', name: 'Budi Santoso', role: 'operator', assignedLine: 'LINE 2' },
+        { username: 'll.line3', pin: '3333', name: 'Dewi Lestari', role: 'operator', assignedLine: 'LINE 3' },
+        { username: 'll.line4', pin: '4444', name: 'Agus Pratama', role: 'operator', assignedLine: 'LINE 4' }
+      ];
+
+      function buildDemoDayRecord() {
+        const lines = [
+          {
+            name: 'LINE 1',
+            buyer: 'H&M',
+            style: 'HM-2401-SHIRT',
+            leader: 'Siti Rahma',
+            mp: 28,
+            smv: 14.5,
+            target: calcAutoDailyTarget(28, 8, 14.5) || 649,
+            wh: 8,
+            hourlyActuals: [85, 82, 84, 80, 78, 0, 0, 0]
+          },
+          {
+            name: 'LINE 2',
+            buyer: 'UNIQLO',
+            style: 'UQ-8812-POLO',
+            leader: 'Budi Santoso',
+            mp: 30,
+            smv: 12.0,
+            target: calcAutoDailyTarget(30, 8, 12.0) || 840,
+            wh: 8,
+            hourlyActuals: [100, 95, 90, 85, 80, 0, 0, 0]
+          },
+          {
+            name: 'LINE 3',
+            buyer: 'ZARA',
+            style: 'ZR-5520-BLOUSE',
+            leader: 'Dewi Lestari',
+            mp: 26,
+            smv: 16.0,
+            target: calcAutoDailyTarget(26, 8, 16.0) || 546,
+            wh: 8,
+            hourlyActuals: [70, 72, 68, 71, 69, 0, 0, 0]
+          },
+          {
+            name: 'LINE 4',
+            buyer: 'M&S',
+            style: 'MS-1099-DRESS',
+            leader: 'Agus Pratama',
+            mp: 32,
+            smv: 18.5,
+            target: calcAutoDailyTarget(32, 8, 18.5) || 581,
+            wh: 8,
+            hourlyActuals: [60, 62, 58, 60, 55, 0, 0, 0]
+          }
+        ];
+        const nowStr = new Date().toTimeString().slice(0, 8);
+        return {
+          lines,
+          logs: [
+            { line: 'LINE 1', change: '+80 (HR 4)', total: 331, time: nowStr },
+            { line: 'LINE 2', change: '+85 (HR 4)', total: 370, time: nowStr },
+            { line: 'LINE 3', change: '+71 (HR 4)', total: 281, time: nowStr },
+            { line: 'LINE 4', change: '+60 (HR 4)', total: 240, time: nowStr }
+          ]
+        };
+      }
+
+      function getEmptyDayRecord(templateLines = []) {
+        return {
+          lines: templateLines.map(l => ({
+            name: l.name,
+            buyer: l.buyer || '',
+            style: l.style || '',
+            leader: l.leader || '',
+            mp: Math.max(1, Number(l.mp) || 1),
+            smv: Math.max(0.1, Number(l.smv) || 1),
+            target: Math.max(0, Number(l.target) || 0),
+            wh: Math.min(12, Math.max(0.5, Number(l.wh) || 8)),
+            startHr: Number(l.startHr) || 1,
+            endHr: Number(l.endHr) || (Number(l.wh) || 8),
+            hourlyActuals: normalizeHourlyArray([], l.wh)
+          })),
+          logs: []
+        };
+      }
+
+      // Generator data simulasi 30 hari ke belakang (Senin - Sabtu)
+      function seedMonthlyDemoData(existingRecords) {
+        const out = (existingRecords && typeof existingRecords === 'object') ? { ...existingRecords } : {};
+        const todayKey = getTodayKey();
+        if (!out[todayKey] || !Array.isArray(out[todayKey].lines) || out[todayKey].lines.length === 0) {
+          out[todayKey] = buildDemoDayRecord();
+        }
+
+        const baseTemplates = [
+          { name: 'LINE 1', buyer: 'H&M', style: 'HM-2401-SHIRT', leader: 'Siti Rahma', mp: 28, smv: 14.5, wh: 8, baseRate: 82 },
+          { name: 'LINE 2', buyer: 'UNIQLO', style: 'UQ-8812-POLO', leader: 'Budi Santoso', mp: 30, smv: 12.0, wh: 8, baseRate: 102 },
+          { name: 'LINE 3', buyer: 'ZARA', style: 'ZR-5520-BLOUSE', leader: 'Dewi Lestari', mp: 26, smv: 16.0, wh: 8, baseRate: 68 },
+          { name: 'LINE 4', buyer: 'M&S', style: 'MS-1099-DRESS', leader: 'Agus Pratama', mp: 32, smv: 18.5, wh: 8, baseRate: 70 }
+        ];
+
+        for (let offset = 1; offset <= 30; offset++) {
+          const dk = shiftDateKey(todayKey, -offset);
+          if (out[dk] && Array.isArray(out[dk].lines) && out[dk].lines.length > 0) continue;
+
+          const [y, m, d] = dk.split('-').map(Number);
+          const dayOfWeek = new Date(y, m - 1, d).getDay();
+          if (dayOfWeek === 0) continue; // Lewati hari Minggu
+
+          const seed = offset * 17 + d * 7;
+          const lines = baseTemplates.map((tpl, idx) => {
+            const target = calcAutoDailyTarget(tpl.mp, tpl.wh, tpl.smv) || Math.round(tpl.baseRate * tpl.wh);
+            const hourlyActuals = [];
+            for (let h = 0; h < tpl.wh; h++) {
+              const wave = ((seed + idx * 13 + h * 5) % 19) - 9; // variasi -9 s.d. +9 pcs
+              const val = Math.max(20, tpl.baseRate + wave);
+              hourlyActuals.push(val);
+            }
+            return {
+              name: tpl.name,
+              buyer: tpl.buyer,
+              style: tpl.style,
+              leader: tpl.leader,
+              mp: tpl.mp,
+              smv: tpl.smv,
+              target,
+              wh: tpl.wh,
+              hourlyActuals
+            };
+          });
+
+          const totalL1 = lines[0].hourlyActuals.reduce((s, v) => s + v, 0);
+          out[dk] = {
+            lines,
+            logs: [
+              { line: 'LINE 1', change: 'ARSIP HARIAN', total: totalL1, time: '16:00:00' }
+            ]
+          };
+        }
+        return out;
+      }
+
+      // ==================== HELPERS ====================
+      const $ = (id) => document.getElementById(id);
+      const fmt = (n) => Number(n || 0).toLocaleString('en-US');
+      const formatEff = (val) => `${Number(val || 0).toFixed(2)}%`;
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      const csvSafe = (val) => {
+        const s = String(val ?? '');
+        return /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+      };
+
+      function parseDecimal(val, fallback) {
+        const cleaned = String(val ?? '').trim().replace(',', '.');
+        const num = parseFloat(cleaned);
+        return Number.isFinite(num) ? num : fallback;
+      }
+
+      // Automatic Daily Target = Math.round(((MP * WH * 60) / SMV) * 0.70)
+      function calcAutoDailyTarget(mp, wh, smv) {
+        const m = Number(mp);
+        const h = parseDecimal(wh, NaN);
+        const s = parseDecimal(smv, NaN);
+        if (!Number.isFinite(m) || !Number.isFinite(h) || !Number.isFinite(s) || m <= 0 || h <= 0 || s <= 0) {
+          return null;
+        }
+        return Math.round(((m * h * 60) / s) * 0.70);
+      }
+
+      function getTodayKey() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function shiftDateKey(dateKey, deltaDays) {
+        const [y, m, d] = dateKey.split('-').map(Number);
+        const dt = new Date(y, m - 1, d + deltaDays);
+        const ny = dt.getFullYear();
+        const nm = String(dt.getMonth() + 1).padStart(2, '0');
+        const nd = String(dt.getDate()).padStart(2, '0');
+        return `${ny}-${nm}-${nd}`;
+      }
+
+      function formatDateReadable(dateKey) {
+        const [y, m, d] = dateKey.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        return dt.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+
+      function normalizeHourlyArray(arr, wh) {
+        const len = Math.max(1, Math.min(12, Math.ceil(Number(wh) || 8)));
+        const src = Array.isArray(arr) ? arr : [];
+        const out = [];
+        for (let i = 0; i < len; i++) out.push(Math.max(0, Math.round(Number(src[i]) || 0)));
+        return out;
+      }
+
+      function getLineFullDayActual(line) {
+        const arr = normalizeHourlyArray(line.hourlyActuals, line.wh);
+        return arr.reduce((s, v) => s + v, 0);
+      }
+
+      // Helper untuk mengenali base name dari Dual-Style (A/B)
+      function getLineBaseInfo(name) {
+        const str = String(name || '').trim().toUpperCase();
+        const dualMatch = str.match(/^(.*\d)([AB])$/);
+        if (dualMatch) return { type: 'dual', base: dualMatch[1].trim(), part: dualMatch[2] };
+        return { type: 'normal', base: str, part: '' };
+      }
+
+      // ==================== STATE ====================
+      let recordsByDate = {};
+      let accounts = JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
+      let activeDate = getTodayKey();
+      let currentUser = null;
+      let currentMode = 'dashboard';
+      let activeLineName = '';
+      let isEditingLineInfo = false;
+      let chartPeriod = 'daily';
+      let effPeriod = 'daily';
+      let exportPeriod = 'daily';
+      let currentPerfModalLine = null;
+      let selectedInputHour = null;
+      let saveTimer = null;
+      let toastTimer = null;
+
+      function getHourTimeRange(hrNum) {
+        const startH = 6 + Number(hrNum);
+        const endH = startH + 1;
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${pad(startH)}:00 - ${pad(endH)}:00`;
+      }
+
+      function getActiveRecord() {
+        if (!recordsByDate[activeDate]) {
+          const prevKeys = Object.keys(recordsByDate).filter(k => k < activeDate).sort();
+          const latestPrev = prevKeys.length ? recordsByDate[prevKeys[prevKeys.length - 1]] : null;
+          const templateLines = latestPrev && Array.isArray(latestPrev.lines) ? latestPrev.lines : [];
+          recordsByDate[activeDate] = getEmptyDayRecord(templateLines);
+        }
+        return recordsByDate[activeDate];
+      }
+
+      // ==================== MODE SWITCHER ====================
+      function setMode(mode) {
+        currentMode = mode === 'operator' ? 'operator' : 'dashboard';
+        const dashView = $('dashboardView');
+        const opView = $('operatorView');
+        if (currentMode === 'dashboard') {
+          dashView?.classList.remove('hidden');
+          opView?.classList.add('hidden');
+          opView?.classList.remove('flex');
+        } else {
+          dashView?.classList.add('hidden');
+          opView?.classList.remove('hidden');
+          opView?.classList.add('flex');
+        }
+        document.querySelectorAll('.mode-tab').forEach(btn => {
+          const active = btn.dataset.mode === currentMode;
+          btn.className = active
+            ? 'mode-tab px-5 py-1.5 rounded-full text-xs font-extrabold bg-[#0c2d57] text-white shadow-sm transition'
+            : 'mode-tab px-5 py-1.5 rounded-full text-xs font-bold text-slate-600 hover:bg-white transition';
+        });
+        renderAll();
+      }
+
+      // ==================== LOCAL STORAGE ONLY ====================
+      function setStorageStatus(state, label) {
+        const dot = $('storageStatusDot');
+        const text = $('storageStatusText');
+        if (!dot || !text) return;
+        text.textContent = label;
+        if (state === 'saving') {
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse';
+        } else if (state === 'ready') {
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+        } else {
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-500';
+        }
+      }
+
+      function saveLocalRelease() {
+        try {
+          localStorage.setItem(RELEASE_STORAGE_KEY, JSON.stringify({
+            recordsByDate,
+            accounts,
+            savedAt: Date.now()
+          }));
+        } catch (_) {}
+      }
+
+      function persistState() {
+        setStorageStatus('saving', 'Saving...');
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          saveLocalRelease();
+          setStorageStatus('ready', 'Saved Locally');
+        }, 180);
+      }
+
+      function loadLocalRelease() {
+        try {
+          const raw = localStorage.getItem(RELEASE_STORAGE_KEY);
+          if (!raw) {
+            recordsByDate = seedMonthlyDemoData({});
+            accounts = JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
+            saveLocalRelease();
+            setStorageStatus('ready', 'Demo Ready');
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          recordsByDate = (parsed && typeof parsed.recordsByDate === 'object' && parsed.recordsByDate) ? parsed.recordsByDate : {};
+          accounts = (Array.isArray(parsed?.accounts) && parsed.accounts.length) ? parsed.accounts : JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
+
+          // Pastikan akun Line Leader demo tersedia
+          INITIAL_ACCOUNTS.forEach(demoAcc => {
+            if (!accounts.some(a => a && a.username && a.username.toLowerCase() === demoAcc.username.toLowerCase())) {
+              accounts.push({ ...demoAcc });
+            }
+          });
+
+          // Lengkapi data demo hari ini & 30 hari ke belakang jika belum ada
+          const prevCount = Object.keys(recordsByDate).length;
+          recordsByDate = seedMonthlyDemoData(recordsByDate);
+          if (Object.keys(recordsByDate).length > prevCount) {
+            saveLocalRelease();
+          }
+
+          setStorageStatus('ready', 'Local Mode');
+        } catch (_) {
+          recordsByDate = seedMonthlyDemoData({});
+          accounts = JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
+          setStorageStatus('ready', 'Demo Ready');
+        }
+      }
+
+      // ==================== METRICS & AGGREGATION ====================
+      function getActiveHour() {
+        const todayKey = getTodayKey();
+        const rec = recordsByDate[activeDate];
+        const maxWh = (rec && Array.isArray(rec.lines) && rec.lines.length)
+          ? Math.max(8, ...rec.lines.map(l => Math.ceil(Number(l.wh) || 8)))
+          : 8;
+        // Jika tanggal yang dipilih bukan hari ini (arsip), tampilkan penuh sesuai jam kerja
+        if (activeDate !== todayKey) {
+          return Math.min(12, maxWh);
+        }
+        const h = new Date().getHours();
+        if (h < 7) return 1;
+        return Math.min(Math.min(12, maxWh), Math.max(1, h - 6));
+      }
+
+      function calcLineMetrics(line, hrOverride) {
+        const wh = Math.max(0.5, Number(line.wh) || 8);
+        const startHr = Math.max(1, Number(line.startHr) || 1);
+        const endHr = Number(line.endHr) || (startHr + wh - 1);
+        const hrLimit = hrOverride !== undefined ? hrOverride : getActiveHour();
+        const elapsedHr = startHr > 1
+          ? Math.max(0, Math.min(wh, Math.min(hrLimit, endHr) - startHr + 1))
+          : Math.min(wh, Math.max(0.5, Number(hrLimit) || 1));
+        const hr = elapsedHr;
+        const exactPerHour = (Number(line.target) || 0) / wh;
+        const perHour = Math.round(exactPerHour);
+        const presentTarget = Math.min(Number(line.target) || 0, Math.round(exactPerHour * hr));
+        const slots = normalizeHourlyArray(line.hourlyActuals, wh);
+        const fullSlots = Math.floor(hr);
+        const frac = hr - fullSlots;
+        let actual = 0;
+        if (startHr > 1) {
+          // Untuk sub-line hasil pecah line (startHr > 1), jumlahkan seluruh output yang sudah diinput
+          actual = slots.reduce((s, v) => s + (Number(v) || 0), 0);
+        } else {
+          for (let i = 0; i < Math.min(fullSlots, slots.length); i++) actual += slots[i];
+          if (frac > 0 && fullSlots < slots.length) actual += Math.round(slots[fullSlots] * frac);
+        }
+
+        const mp = Math.max(1, Number(line.mp) || 1);
+        const smv = Math.max(0.1, Number(line.smv) || 1);
+        const producedMins = actual * smv;
+        // Perbaikan IE: Jika sub-line mulai di tengah hari dan belum berjalan (elapsedHr = 0),
+        // availableMins = 0 (kecuali jika sudah ada output yang diinput lebih awal).
+        const effHrForAvail = startHr > 1 ? (hr > 0 ? hr : (actual > 0 ? 1 : 0)) : Math.max(0.5, hr);
+        const availableMins = mp * effHrForAvail * 60;
+        const eff = availableMins > 0 ? Math.min(150, Math.round((producedMins / availableMins) * 10000) / 100) : 0;
+        const variance = actual - presentTarget;
+        return { wh, hr, exactPerHour, perHour, presentTarget, actual, producedMins, availableMins, eff, variance, slots };
+      }
+
+      function calcOverallEfficiency(lineList, hrOverride) {
+        let totalProd = 0;
+        let totalAvail = 0;
+        lineList.forEach(l => {
+          const m = calcLineMetrics(l, hrOverride);
+          totalProd += m.producedMins;
+          totalAvail += m.availableMins;
+        });
+        return totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
+      }
+
+      function getPeriodDateKeys(period) {
+        if (period === 'weekly') {
+          return Object.keys(recordsByDate)
+            .filter(k => k <= activeDate && k >= shiftDateKey(activeDate, -6))
+            .sort();
+        }
+        if (period === 'monthly') {
+          const prefix = activeDate.slice(0, 7);
+          return Object.keys(recordsByDate)
+            .filter(k => k.startsWith(prefix) && k <= activeDate)
+            .sort();
+        }
+        return [activeDate];
+      }
+
+      function getExportMeta(period) {
+        let startDate = activeDate;
+        const endDate = activeDate;
+        if (period === 'weekly') {
+          startDate = shiftDateKey(activeDate, -6);
+        } else if (period === 'monthly') {
+          startDate = `${activeDate.slice(0, 7)}-01`;
+        }
+        const periodLabel = period === 'weekly' ? 'Weekly (7 Days)' : period === 'monthly' ? 'Monthly' : 'Daily';
+        const dataPeriodText = period === 'daily'
+          ? formatDateReadable(activeDate)
+          : `${formatDateReadable(startDate)} - ${formatDateReadable(endDate)}`;
+        const fileRangeTag = period === 'daily' ? activeDate : `${startDate}_to_${endDate}`;
+        const now = new Date();
+        const exportedOnText = `${now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })} ${now.toTimeString().slice(0, 8)}`;
+        return { periodLabel, startDate, endDate, dataPeriodText, fileRangeTag, exportedOnText };
+      }
+
+      function aggregateLinesForPeriod(period) {
+        const keys = getPeriodDateKeys(period);
+        const map = new Map();
+        const activeRec = getActiveRecord();
+        activeRec.lines.forEach(l => {
+          const info = getLineBaseInfo(l.name);
+          const groupKey = info.type === 'dual' ? info.base : l.name;
+          if (!map.has(groupKey)) {
+            map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, mp: 0, smv: l.smv, target: 0, actual: 0, prodMins: 0, availMins: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set() });
+          }
+          const agg = map.get(groupKey);
+          if (info.type === 'dual') agg.isDual = true;
+          if (!agg._mpSet.has(l.name)) {
+            agg._mpSet.add(l.name);
+            agg.mp += Number(l.mp) || 0;
+          }
+        });
+
+        keys.forEach(dk => {
+          const rec = recordsByDate[dk];
+          if (!rec || !Array.isArray(rec.lines)) return;
+          const isTodayActive = dk === activeDate && period === 'daily';
+          rec.lines.forEach(l => {
+            const info = getLineBaseInfo(l.name);
+            const groupKey = info.type === 'dual' ? info.base : l.name;
+            if (!map.has(groupKey)) {
+              map.set(groupKey, { name: groupKey, buyer: l.buyer, style: l.style, leader: l.leader, mp: Number(l.mp) || 0, smv: l.smv, target: 0, actual: 0, prodMins: 0, availMins: 0, days: 0, isDual: info.type === 'dual', _mpSet: new Set([l.name]) });
+            }
+            const agg = map.get(groupKey);
+            if (info.type === 'dual') agg.isDual = true;
+            const m = calcLineMetrics(l, isTodayActive ? getActiveHour() : Number(l.wh) || 8);
+            agg.target += Number(l.target) || 0;
+            agg.actual += m.actual;
+            agg.prodMins += m.producedMins;
+            agg.availMins += m.availableMins;
+            agg.days += 1;
+          });
+        });
+
+        return Array.from(map.values())
+          .map(({ _mpSet, ...a }) => ({
+            ...a,
+            eff: a.availMins > 0 ? Math.min(150, Math.round((a.prodMins / a.availMins) * 10000) / 100) : 0,
+            isBehind: a.actual < a.target
+          }))
+          .sort((a, b) =>
+            String(a.name || '').localeCompare(String(b.name || ''), 'en', { numeric: true, sensitivity: 'base' })
+          );
+      }
+
+      // ==================== UI HELPERS ====================
+      function showToast(msg) {
+        const t = $('toast');
+        const m = $('toastMsg');
+        if (!t || !m) return;
+        m.textContent = msg;
+        t.classList.remove('opacity-0', 'translate-y-2');
+        t.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          t.classList.add('opacity-0', 'translate-y-2');
+          t.classList.remove('opacity-100', 'translate-y-0');
+        }, 2400);
+      }
+
+      function updateClock() {
+        const now = new Date();
+        if ($('liveClock')) $('liveClock').textContent = now.toTimeString().slice(0, 8);
+        if ($('liveDate')) {
+          $('liveDate').textContent = now.toLocaleDateString('en-US', {
+            weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+          }).toUpperCase();
+        }
+      }
+
+      // ==================== EXPORTS (PDF, EXCEL .xls, CSV) ====================
+      function exportPdfReport() {
+        try {
+          if (!window.jspdf || !window.jspdf.jsPDF) {
+            showToast('PDF library is still loading. Please try again.');
+            return;
+          }
+          const { jsPDF } = window.jspdf;
+          const docPdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+          const meta = getExportMeta(exportPeriod);
+          const aggData = aggregateLinesForPeriod(exportPeriod);
+          const totalPlan = aggData.reduce((s, d) => s + d.target, 0);
+          const totalAct = aggData.reduce((s, d) => s + d.actual, 0);
+          const totalProd = aggData.reduce((s, d) => s + d.prodMins, 0);
+          const totalAvail = aggData.reduce((s, d) => s + d.availMins, 0);
+          const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
+
+          docPdf.setFillColor(12, 45, 87);
+          docPdf.rect(0, 0, 297, 26, 'F');
+          docPdf.setTextColor(255, 255, 255);
+          docPdf.setFontSize(15);
+          docPdf.setFont(undefined, 'bold');
+          docPdf.text('PT UNGARAN SARI GARMENTS CONGOL — Busana Apparel Group', 14, 10);
+          docPdf.setFontSize(9.5);
+          docPdf.setFont(undefined, 'normal');
+          docPdf.text(`Sewing Production Report (${meta.periodLabel})  |  Exported On: ${meta.exportedOnText}`, 14, 16.5);
+          docPdf.setFont(undefined, 'bold');
+          docPdf.text(`Data Period: ${meta.dataPeriodText}`, 14, 22);
+
+          docPdf.setTextColor(30, 41, 59);
+          docPdf.setFontSize(10);
+          docPdf.setFont(undefined, 'bold');
+          docPdf.text(`Total Plan: ${fmt(totalPlan)} PCS   |   Actual Output: ${fmt(totalAct)} PCS   |   Gap: ${fmt(Math.max(0, totalPlan - totalAct))} PCS   |   Overall Efficiency: ${formatEff(avgEff)}`, 14, 34);
+
+          const bodyRows = aggData.map(d => [
+            d.name,
+            d.buyer,
+            d.style,
+            d.leader,
+            String(d.mp),
+            String(d.smv),
+            String(d.days),
+            fmt(d.target),
+            fmt(d.actual),
+            `${d.actual - d.target >= 0 ? '+' : ''}${fmt(d.actual - d.target)}`,
+            formatEff(d.eff)
+          ]);
+
+          if (typeof docPdf.autoTable === 'function') {
+            docPdf.autoTable({
+              startY: 40,
+              head: [['Line', 'Buyer', 'Style', 'Line Leader', 'MP', 'SMV', 'Days', 'Target', 'Actual', 'Variance', 'EFF']],
+              body: bodyRows.length ? bodyRows : [['No Data', '-', '-', '-', '-', '-', '-', '0', '0', '0', '0%']],
+              theme: 'grid',
+              headStyles: { fillColor: [12, 45, 87], textColor: 255, fontSize: 8.5, fontStyle: 'bold' },
+              bodyStyles: { fontSize: 8, textColor: [30, 41, 59] },
+              alternateRowStyles: { fillColor: [241, 245, 249] },
+              margin: { left: 14, right: 14 }
+            });
+          }
+
+          docPdf.addPage();
+          docPdf.setFillColor(12, 45, 87);
+          docPdf.rect(0, 0, 297, 24, 'F');
+          docPdf.setTextColor(255, 255, 255);
+          docPdf.setFontSize(13);
+          docPdf.setFont(undefined, 'bold');
+          docPdf.text(`Visual Summary — ${meta.periodLabel} Target vs Actual`, 14, 11);
+          docPdf.setFontSize(9.5);
+          docPdf.setFont(undefined, 'normal');
+          docPdf.text(`Data Period: ${meta.dataPeriodText}  |  Exported On: ${meta.exportedOnText}`, 14, 18.5);
+          const chartX = 18;
+          const chartY = 175;
+          const chartW = 260;
+          const chartH = 120;
+          docPdf.setDrawColor(148, 163, 184);
+          docPdf.line(chartX, chartY, chartX + chartW, chartY);
+
+          if (aggData.length) {
+            const maxVal = Math.max(100, ...aggData.map(d => Math.max(d.target, d.actual)));
+            const slotW = chartW / aggData.length;
+            const barW = Math.min(18, slotW * 0.32);
+            aggData.forEach((d, idx) => {
+              const cx = chartX + idx * slotW + slotW / 2;
+              const tH = Math.max(2, (d.target / maxVal) * chartH);
+              const aH = Math.max(2, (d.actual / maxVal) * chartH);
+              docPdf.setFillColor(203, 213, 225);
+              docPdf.rect(cx - barW - 1, chartY - tH, barW, tH, 'F');
+              if (d.actual < d.target) {
+                docPdf.setFillColor(225, 29, 72);
+              } else {
+                docPdf.setFillColor(16, 185, 129);
+              }
+              docPdf.rect(cx + 1, chartY - aH, barW, aH, 'F');
+              docPdf.setTextColor(30, 41, 59);
+              docPdf.setFontSize(7.5);
+              docPdf.text(d.name, cx, chartY + 6, { align: 'center' });
+              docPdf.text(formatEff(d.eff), cx, chartY - Math.max(tH, aH) - 3, { align: 'center' });
+            });
+          } else {
+            docPdf.setTextColor(100, 116, 139);
+            docPdf.setFontSize(11);
+            docPdf.text('No line production data available for this period.', chartX + chartW / 2, chartY - chartH / 2, { align: 'center' });
+          }
+
+          docPdf.save(`USG_Congol_Release_${exportPeriod}_${meta.fileRangeTag}.pdf`);
+          showToast(`PDF (${meta.periodLabel}) downloaded.`);
+        } catch (_) {
+          showToast('Could not generate PDF report.');
+        }
+      }
+
+      function exportExcelWithChart() {
+        try {
+          const meta = getExportMeta(exportPeriod);
+          const periodLabel = meta.periodLabel;
+          const aggData = aggregateLinesForPeriod(exportPeriod);
+          const totalPlan = aggData.reduce((s, d) => s + d.target, 0);
+          const totalAct = aggData.reduce((s, d) => s + d.actual, 0);
+          const totalProd = aggData.reduce((s, d) => s + d.prodMins, 0);
+          const totalAvail = aggData.reduce((s, d) => s + d.availMins, 0);
+          const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
+
+          const maxVal = Math.max(100, ...aggData.map(d => Math.max(d.target, d.actual)));
+          const barWidth = 28;
+          const gapW = 24;
+          const chartH = 220;
+          const svgW = Math.max(680, aggData.length * (barWidth * 2 + gapW) + 80);
+
+          const svgBars = aggData.map((d, i) => {
+            const x = 50 + i * (barWidth * 2 + gapW);
+            const tH = Math.max(4, Math.round((d.target / maxVal) * (chartH - 50)));
+            const aH = Math.max(4, Math.round((d.actual / maxVal) * (chartH - 50)));
+            const color = d.actual < d.target ? '#e11d48' : '#10b981';
+            return `
+              <rect x="${x}" y="${chartH - 25 - tH}" width="${barWidth}" height="${tH}" fill="#cbd5e1" />
+              <rect x="${x + barWidth + 2}" y="${chartH - 25 - aH}" width="${barWidth}" height="${aH}" fill="${color}" />
+              <text x="${x + barWidth}" y="${chartH - 8}" font-family="Arial" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e293b">${esc(d.name)}</text>
+              <text x="${x + barWidth + 2 + barWidth / 2}" y="${chartH - 30 - aH}" font-family="Arial" font-size="9" font-weight="bold" text-anchor="middle" fill="${color}">${d.actual}</text>
+            `;
+          }).join('');
+
+          const tableRows = aggData.map((d, idx) => {
+            const r = idx + 6;
+            return `
+              <tr>
+                <td>${esc(csvSafe(d.name))}</td>
+                <td>${esc(csvSafe(d.buyer))}</td>
+                <td>${esc(csvSafe(d.style))}</td>
+                <td>${esc(csvSafe(d.leader))}</td>
+                <td>${d.mp}</td>
+                <td>${d.smv}</td>
+                <td>${d.days}</td>
+                <td>${d.target}</td>
+                <td>${d.actual}</td>
+                <td>=I${r}-H${r}</td>
+                <td>${formatEff(d.eff)}</td>
+              </tr>
+            `;
+          }).join('');
+
+          const totalRowIdx = 6 + aggData.length;
+          const html = `
+            <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+            <head><meta charset="UTF-8"><style>
+              body { font-family: Arial, sans-serif; }
+              th { background:#0c2d57; color:#ffffff; font-weight:bold; border:1px solid #cbd5e1; padding:6px; }
+              td { border:1px solid #cbd5e1; padding:5px; }
+            </style></head>
+            <body>
+              <table>
+                <tr><th colspan="11" style="font-size:16px;">PT UNGARAN SARI GARMENTS CONGOL — ${periodLabel.toUpperCase()} REPORT</th></tr>
+                <tr><td colspan="11" style="font-weight:bold; background:#f0f9ff; color:#0c2d57;">Data Period: ${meta.dataPeriodText}</td></tr>
+                <tr><td colspan="11">Exported On: ${meta.exportedOnText} | Plan: ${totalPlan} PCS | Actual: ${totalAct} PCS | Overall EFF: ${formatEff(avgEff)}</td></tr>
+                <tr><td colspan="11"></td></tr>
+                <tr>
+                  <th>Line</th><th>Buyer</th><th>Style</th><th>Line Leader</th>
+                  <th>MP</th><th>SMV</th><th>Days</th><th>Target</th><th>Actual</th><th>Variance (Formula)</th><th>EFF</th>
+                </tr>
+                ${tableRows}
+                <tr>
+                  <th colspan="7">TOTAL</th>
+                  <th>=SUM(H7:H${totalRowIdx - 1})</th>
+                  <th>=SUM(I7:I${totalRowIdx - 1})</th>
+                  <th>=I${totalRowIdx}-H${totalRowIdx}</th>
+                  <th>${formatEff(avgEff)}</th>
+                </tr>
+              </table>
+              <br/>
+              <div style="font-weight:bold; color:#0c2d57; margin-bottom:6px;">TARGET VS ACTUAL CHART (${periodLabel.toUpperCase()} — ${meta.dataPeriodText})</div>
+              <svg width="${svgW}" height="${chartH}" xmlns="http://www.w3.org/2000/svg">
+                <line x1="40" y1="${chartH - 25}" x2="${svgW - 10}" y2="${chartH - 25}" stroke="#64748b" stroke-width="1.5"/>
+                ${svgBars}
+              </svg>
+            </body></html>`;
+
+          const blob = new Blob(['\uFEFF' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `USG_Congol_Release_${exportPeriod}_${meta.fileRangeTag}.xls`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast(`Excel (${periodLabel}) downloaded.`);
+        } catch (_) {
+          showToast('Could not generate Excel file.');
+        }
+      }
+
+      function exportCsvReport() {
+        try {
+          const activeHr = getActiveHour();
+          const meta = getExportMeta(exportPeriod);
+          const periodLabel = meta.periodLabel;
+          const aggData = aggregateLinesForPeriod(exportPeriod);
+          const totalPlan = aggData.reduce((s, d) => s + d.target, 0);
+          const totalAct = aggData.reduce((s, d) => s + d.actual, 0);
+          const totalProd = aggData.reduce((s, d) => s + d.prodMins, 0);
+          const totalAvail = aggData.reduce((s, d) => s + d.availMins, 0);
+          const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
+
+          const csvRows = [
+            ['PT UNGARAN SARI GARMENTS CONGOL - BUSANA APPAREL GROUP'],
+            [`SEWING PRODUCTION REPORT (${periodLabel.toUpperCase()})`],
+            [`Data Period: ${meta.dataPeriodText}`],
+            [`Period: ${periodLabel}`, `Active Hour: HR ${activeHr}`, `Plan: ${totalPlan}`, `Actual: ${totalAct}`, `Overall EFF: ${formatEff(avgEff)}`],
+            [`Exported On: ${meta.exportedOnText}`],
+            [],
+            ['Line', 'Buyer', 'Style', 'Line Leader', 'MP', 'SMV', 'Days', `${periodLabel} Target`, 'Actual', 'Variance', 'EFF (%)']
+          ];
+
+          aggData.forEach(d => {
+            csvRows.push([
+              d.name, d.buyer, d.style, d.leader,
+              d.mp, d.smv, d.days, d.target, d.actual, d.actual - d.target, formatEff(d.eff)
+            ]);
+          });
+
+          const csvContent = csvRows.map(r => r.map(v => `"${csvSafe(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+          const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `USG_Congol_Release_${exportPeriod}_${meta.fileRangeTag}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast(`CSV (${periodLabel}) downloaded.`);
+        } catch (_) {
+          showToast('Could not generate CSV.');
+        }
+      }
+
+      // ==================== RENDER DASHBOARD ====================
+      function renderDashboard() {
+        const rec = getActiveRecord();
+        const lines = rec.lines;
+        const activeHr = getActiveHour();
+        const todayKey = getTodayKey();
+        const isToday = activeDate === todayKey;
+
+        const dashDateInput = $('dashDatePicker');
+        if (dashDateInput && dashDateInput.value !== activeDate) {
+          dashDateInput.value = activeDate;
+        }
+        const statusBadge = $('dashDateStatusBadge');
+        if (statusBadge) {
+          statusBadge.classList.toggle('hidden', isToday);
+          statusBadge.textContent = isToday ? '' : `Arsip · ${formatDateReadable(activeDate)}`;
+        }
+
+        const totalPlan = lines.reduce((s, l) => s + (Number(l.target) || 0), 0);
+        const totalActual = lines.reduce((s, l) => s + calcLineMetrics(l, activeHr).actual, 0);
+        const gap = Math.max(0, totalPlan - totalActual);
+        const ach = totalPlan > 0 ? Math.round((totalActual / totalPlan) * 100) : 0;
+        const avgEffTop = calcOverallEfficiency(lines, activeHr);
+
+        $('kpiPlan').textContent = fmt(totalPlan);
+        $('kpiActual').textContent = fmt(totalActual);
+        $('kpiActualSub').textContent = `PCS Produced (up to HR ${activeHr})`;
+        $('kpiGap').textContent = fmt(gap);
+        $('kpiAchievement').textContent = `${ach}%`;
+        const kpiEffEl = $('kpiEfficiency');
+        if (kpiEffEl) {
+          kpiEffEl.textContent = formatEff(avgEffTop);
+          kpiEffEl.className = `text-3xl sm:text-4xl font-black tabular-nums mt-2 leading-none ${avgEffTop < 70 ? 'text-amber-600' : 'text-emerald-700'}`;
+        }
+        $('activeLinesBadge').textContent = `${lines.length} Active Lines`;
+        $('hourlyActiveBadge').textContent = `Active: HR ${activeHr}`;
+
+        const grid = $('linesGrid');
+        const behindList = [];
+        const lowEffList = [];
+
+        if (!lines.length) {
+          grid.innerHTML = `
+            <div class="col-span-full glass-card rounded-2xl p-8 text-center flex flex-col items-center gap-2">
+              <div class="text-sm font-black text-[#0c2d57] uppercase">No Production Lines Configured for ${esc(formatDateReadable(activeDate))}</div>
+              <p class="text-xs font-semibold text-slate-500 max-w-md">Switch to <strong>Line Leader / Admin Input</strong> to sign in as Admin IE and create accounts or set up lines.</p>
+            </div>
+          `;
+        } else {
+          // Kelompokkan sub-line Dual-Style (A/B) menjadi satu kartu di Line Performance
+          const groupMap = new Map();
+          lines.forEach(l => {
+            const info = getLineBaseInfo(l.name);
+            const key = info.type === 'dual' ? info.base : l.name;
+            if (!groupMap.has(key)) groupMap.set(key, []);
+            groupMap.get(key).push(l);
+          });
+
+          const sortedGroups = Array.from(groupMap.entries()).sort((a, b) =>
+            String(a[0] || '').localeCompare(String(b[0] || ''), 'en', { numeric: true, sensitivity: 'base' })
+          );
+
+          grid.innerHTML = sortedGroups.map(([groupName, groupLines]) => {
+            const isDualGroup = groupLines.length > 1 || getLineBaseInfo(groupLines[0].name).type === 'dual';
+            let actual = 0;
+            let presentTarget = 0;
+            let dailyTarget = 0;
+            let totalMp = 0;
+            let totalProdMins = 0;
+            let totalAvailMins = 0;
+            let maxWh = 0;
+            let maxHr = 1;
+
+            groupLines.forEach(gl => {
+              const gm = calcLineMetrics(gl, activeHr);
+              actual += gm.actual;
+              presentTarget += gm.presentTarget;
+              dailyTarget += Number(gl.target) || 0;
+              totalMp += Number(gl.mp) || 0;
+              totalProdMins += gm.producedMins;
+              totalAvailMins += gm.availableMins;
+              maxWh = Math.max(maxWh, gm.wh);
+              maxHr = Math.max(maxHr, gm.hr);
+            });
+
+            const eff = totalAvailMins > 0 ? Math.min(150, Math.round((totalProdMins / totalAvailMins) * 10000) / 100) : 0;
+            const variance = actual - presentTarget;
+            const isBehind = variance < 0;
+            const perHour = maxWh > 0 ? Math.round(dailyTarget / maxWh) : 0;
+            const pctOfPresent = presentTarget > 0 ? Math.min(100, Math.round((actual / presentTarget) * 100)) : 0;
+            const combinedMeta = { actual, presentTarget, eff, variance, perHour, wh: maxWh, hr: maxHr };
+
+            const primaryBuyer = [...new Set(groupLines.map(x => x.buyer).filter(Boolean))].join(' / ');
+            const primaryStyle = isDualGroup
+              ? groupLines.map(x => x.style).join(' · ')
+              : (groupLines[0].style || '');
+            const leaderName = groupLines[0].leader || '';
+            const smvText = isDualGroup
+              ? groupLines.map(x => x.smv).join('/')
+              : groupLines[0].smv;
+
+            const buyerStyleHtml = isDualGroup
+              ? ''
+              : `<p class="text-[11px] font-bold text-slate-500 truncate">${esc(primaryBuyer)} &middot; ${esc(primaryStyle)}</p>`;
+
+            const dualRowsHtml = isDualGroup
+              ? `<div class="flex flex-col gap-1">
+                  ${groupLines.map(gl => {
+                    const partLabel = getLineBaseInfo(gl.name).part || gl.name;
+                    const rangeTxt = (gl.startHr && gl.endHr) ? `J${gl.startHr}-${gl.endHr}` : `${Number(gl.wh) || 8}H`;
+                    return `<div class="flex items-start justify-between gap-2 text-[10px]">
+                      <p class="font-bold text-slate-500 truncate min-w-0"><span class="text-[#0c2d57] font-extrabold">${esc(partLabel)}:</span> ${esc(gl.buyer)} &middot; ${esc(gl.style)}</p>
+                      <div class="text-right shrink-0 leading-tight">
+                        <div class="font-bold tabular-nums text-slate-600 whitespace-nowrap">MP:${gl.mp} &middot; SMV:${gl.smv}</div>
+                        <div class="text-[9px] font-extrabold tabular-nums text-[#0c2d57]">${rangeTxt}</div>
+                      </div>
+                    </div>`;
+                  }).join('')}
+                </div>`
+              : '';
+
+            const mpSmvEffHtml = isDualGroup
+              ? `<div class="flex items-center justify-between gap-2 text-[11px] text-slate-600">
+                  <span class="font-semibold truncate">LL: <strong class="text-slate-800">${esc(leaderName)}</strong></span>
+                  <div class="text-[10px] font-bold shrink-0">
+                    <span class="text-slate-400 uppercase">EFF (Total):</span>
+                    <span class="font-black tabular-nums ${eff < 70 ? 'text-amber-600' : 'text-emerald-700'}">${formatEff(eff)}</span>
+                  </div>
+                </div>`
+              : `<div class="flex items-center justify-between gap-2 text-[11px] text-slate-600">
+                  <span class="font-semibold truncate">LL: <strong class="text-slate-800">${esc(leaderName)}</strong></span>
+                  <span class="font-bold tabular-nums whitespace-nowrap">MP:${totalMp} &middot; SMV:${smvText} &middot; <span class="${eff < 70 ? 'text-amber-600' : 'text-emerald-700'}">EFF:${formatEff(eff)}</span></span>
+                </div>`;
+
+            if (isBehind) behindList.push({ name: groupName, buyer: primaryBuyer, style: primaryStyle, mp: totalMp, smv: smvText, m: combinedMeta });
+            if (eff < 70) lowEffList.push({ name: groupName, buyer: primaryBuyer, style: primaryStyle, mp: totalMp, smv: smvText, m: combinedMeta });
+
+            return `
+              <article data-line-card="${esc(groupName)}" class="glass-card rounded-2xl p-4 cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition border-t-[4px] ${isBehind ? 'border-t-rose-500' : 'border-t-emerald-500'} flex flex-col gap-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <h3 class="text-lg font-black text-slate-800 leading-tight truncate">${esc(groupName)}</h3>
+                      ${isDualGroup ? `<span class="px-1.5 py-0.5 rounded bg-sky-100 text-[#0c2d57] text-[9px] font-extrabold uppercase shrink-0">A/B</span>` : ''}
+                    </div>
+                    ${buyerStyleHtml}
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${isBehind ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
+                      ${isBehind ? 'Attention' : 'Complete'}
+                    </span>
+                    ${isDualGroup ? '' : `<div class="text-[10px] font-bold text-slate-400 mt-1">${maxWh} HRS</div>`}
+                  </div>
+                </div>
+                ${dualRowsHtml}
+                ${mpSmvEffHtml}
+                <div class="flex items-baseline justify-between gap-2 pt-1">
+                  <div class="text-2xl font-black text-slate-800 tabular-nums leading-none">
+                    ${fmt(actual)} <span class="text-sm font-bold text-slate-400">/ ${fmt(presentTarget)}</span>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-[10px] font-bold uppercase text-slate-400 leading-none">Daily Target</div>
+                    <div class="text-base font-black text-[#0c2d57] tabular-nums leading-tight">${fmt(dailyTarget)}</div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between text-[11px] font-extrabold mb-1">
+                    <span class="${isBehind ? 'text-rose-600' : 'text-emerald-700'} tabular-nums">${isBehind ? fmt(variance) : '+' + fmt(variance)} PCS</span>
+                    <span class="text-slate-500 tabular-nums">${pctOfPresent}% (HR ${maxHr})</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-full rounded-full transition-all duration-300 ${isBehind ? 'bg-rose-500' : 'bg-emerald-500'}" style="width:${pctOfPresent}%"></div>
+                  </div>
+                  <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mt-1 tabular-nums">
+                    <span>Target/Hr: ${fmt(perHour)} PCS</span>
+                    <span>${isDualGroup ? 'Klik untuk detail A/B' : `Target HR ${maxHr}: ${fmt(presentTarget)}`}</span>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          grid.querySelectorAll('[data-line-card]').forEach(card => {
+            card.addEventListener('click', () => openPerfModal(card.dataset.lineCard));
+          });
+        }
+
+        $('attCountBadge').textContent = behindList.length;
+        const attEl = $('attentionContainer');
+        attEl.innerHTML = behindList.length === 0
+          ? `<div class="col-span-full text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">No lines behind present target.</div>`
+          : behindList.map(l => `
+              <div data-att-line="${esc(l.name)}" class="cursor-pointer rounded-xl bg-rose-50/80 border border-rose-200 p-3 flex items-center justify-between hover:bg-rose-100/70 transition">
+                <div>
+                  <div class="text-sm font-black text-slate-800">${esc(l.name)}</div>
+                  <div class="text-[11px] font-semibold text-slate-500">${esc(l.buyer)} &middot; ${esc(l.style)}</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-sm font-black text-rose-600 tabular-nums">${fmt(l.m.variance)} PCS</div>
+                  <div class="text-[10px] font-bold text-slate-500">EFF: ${formatEff(l.m.eff)}</div>
+                </div>
+              </div>
+            `).join('');
+        attEl.querySelectorAll('[data-att-line]').forEach(el => {
+          el.addEventListener('click', () => openPerfModal(el.dataset.attLine));
+        });
+
+        $('effCountBadge').textContent = lowEffList.length;
+        const effEl = $('effAttentionContainer');
+        effEl.innerHTML = lowEffList.length === 0
+          ? `<div class="col-span-full text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">No lines below 70% efficiency.</div>`
+          : lowEffList.map(l => `
+              <div data-eff-line="${esc(l.name)}" class="cursor-pointer rounded-xl bg-amber-50/80 border border-amber-200 p-3 flex items-center justify-between hover:bg-amber-100/70 transition">
+                <div>
+                  <div class="text-sm font-black text-slate-800">${esc(l.name)}</div>
+                  <div class="text-[11px] font-semibold text-slate-500">${esc(l.buyer)} &middot; MP:${l.mp}</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-sm font-black text-amber-700 tabular-nums">${formatEff(l.m.eff)}</div>
+                  <div class="text-[10px] font-bold text-slate-500">SMV: ${l.smv}</div>
+                </div>
+              </div>
+            `).join('');
+        effEl.querySelectorAll('[data-eff-line]').forEach(el => {
+          el.addEventListener('click', () => openPerfModal(el.dataset.effLine));
+        });
+
+        // Hourly Production (All Lines)
+        const hourlyBarChartEl = $('hourlyBarChart');
+        const hasAnyOutputOrLines = lines.length > 0 && (lines.some(l => (Number(l.target) || 0) > 0) || lines.some(l => getLineFullDayActual(l) > 0));
+        if (!hasAnyOutputOrLines) {
+          hourlyBarChartEl.innerHTML = `<div class="h-56 flex items-center justify-center text-xs font-bold text-slate-400 border-b-2 border-slate-200">Belum ada data produksi per jam. Grafik akan terisi otomatis setelah data diinput.</div>`;
+        } else {
+          const maxSlots = Math.max(1, ...lines.map(l => Math.max(Math.ceil(Number(l.wh) || 8), Math.ceil(Number(l.endHr) || 0))));
+          const hrTotals = Array(maxSlots).fill(0);
+          const hrTargets = Array(maxSlots).fill(0);
+          lines.forEach(l => {
+            const slots = normalizeHourlyArray(l.hourlyActuals, l.wh);
+            const startHr = Math.max(1, Math.floor(Number(l.startHr) || 1));
+            const offset = startHr - 1;
+            const lineExactPerHr = calcLineMetrics(l, activeHr).exactPerHour;
+            for (let i = 0; i < slots.length; i++) {
+              const targetHrIdx = offset + i;
+              if (targetHrIdx < maxSlots) {
+                hrTargets[targetHrIdx] += lineExactPerHr;
+                if ((targetHrIdx + 1) <= activeHr) {
+                  hrTotals[targetHrIdx] += slots[i];
+                }
+              }
+            }
+          });
+          const displayTargetPerHr = Math.round(hrTargets[Math.min(maxSlots - 1, Math.max(0, activeHr - 1))] || 0);
+          const maxHrVal = Math.max(...hrTargets.map(t => t * 1.25), ...hrTotals, 50);
+
+          hourlyBarChartEl.innerHTML = `
+            <div class="flex items-center justify-end gap-3 text-[10px] font-bold text-slate-500 mb-2 px-2">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-300 border border-slate-400/40"></span> Target/Hr (${fmt(displayTargetPerHr)})</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Output/Hr &ge; Target</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span> Output/Hr &lt; Target</span>
+            </div>
+            <div class="h-56 sm:h-60 flex items-end justify-between gap-2 sm:gap-3 px-2 border-b-2 border-slate-300">
+              ${hrTotals.map((val, idx) => {
+                const hr = idx + 1;
+                const exactTargetThisHr = hrTargets[idx] || 0;
+                const displayTargetThisHr = Math.round(exactTargetThisHr);
+                const targetBarPct = Math.max(4, Math.round((exactTargetThisHr / maxHrVal) * 100));
+                const isFuture = hr > activeHr;
+                const isBehindHr = val < exactTargetThisHr;
+                const pctHr = exactTargetThisHr > 0 ? Math.round((val / exactTargetThisHr) * 100) : 0;
+                const hPct = isFuture ? 0 : Math.max(4, Math.round((val / maxHrVal) * 100));
+                return `
+                  <div class="flex-1 flex flex-col items-center justify-end h-full">
+                    <span class="mb-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-black tabular-nums ${isFuture ? 'bg-slate-100 text-slate-300' : isBehindHr ? 'bg-rose-50 text-rose-600' : 'bg-emerald-50 text-emerald-700'}">${isFuture ? '-' : pctHr + '%'}</span>
+                    <div class="w-full flex items-end justify-center gap-0.5 sm:gap-1 h-[80%]">
+                      <div class="w-1/2 max-w-[24px] flex flex-col items-center justify-end h-full">
+                        <span class="text-[9px] font-bold text-slate-500 tabular-nums leading-none mb-1">${fmt(displayTargetThisHr)}</span>
+                        <div class="w-full rounded-t-md bg-slate-200 border border-slate-300/70 transition-all duration-300" style="height:${targetBarPct}%" title="Target HR ${hr}: ${fmt(displayTargetThisHr)} PCS"></div>
+                      </div>
+                      <div class="w-1/2 max-w-[24px] flex flex-col items-center justify-end h-full">
+                        <span class="text-[9px] font-extrabold tabular-nums leading-none mb-1 ${isFuture ? 'text-slate-300' : isBehindHr ? 'text-rose-600' : 'text-emerald-700'}">${isFuture ? '-' : fmt(val)}</span>
+                        <div class="w-full rounded-t-md shadow-sm transition-all duration-300 ${isFuture ? 'bg-slate-200 opacity-30' : isBehindHr ? 'bg-gradient-to-t from-rose-600 to-rose-400' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'}" style="height:${hPct}%" title="Output HR ${hr}: ${isFuture ? '-' : fmt(val)} PCS"></div>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <div class="flex items-start justify-between gap-2 sm:gap-3 px-2 mt-2">
+              ${hrTotals.map((_, idx) => {
+                const hr = idx + 1;
+                return `
+                  <div class="flex-1 text-center">
+                    <span class="inline-block px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${hr === activeHr ? 'bg-[#0c2d57] text-white' : 'text-slate-500'}">HR ${hr}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        // All Lines Performance Chart
+        document.querySelectorAll('.dash-period-btn').forEach(btn => {
+          const active = btn.dataset.dashPeriod === chartPeriod;
+          btn.className = active
+            ? 'dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#0c2d57] text-white shadow-sm transition'
+            : 'dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-slate-600 hover:bg-white transition';
+        });
+
+        const periodData = aggregateLinesForPeriod(chartPeriod);
+        const allLinesEl = $('allLinesDashChart');
+        if (!periodData.length) {
+          allLinesEl.innerHTML = `<div class="h-60 flex items-center justify-center text-xs font-bold text-slate-400 border-b-2 border-slate-200">No line data recorded yet.</div>`;
+        } else {
+          const maxVal = Math.max(...periodData.map(d => Math.max(d.actual, d.target)), 100);
+          allLinesEl.innerHTML = `
+            <div class="h-60 sm:h-64 flex items-end justify-between gap-2 sm:gap-4 px-1 sm:px-4 border-b-2 border-slate-300">
+              ${periodData.map(d => {
+                const targetPct = Math.max(4, Math.round((d.target / maxVal) * 100));
+                const actualPct = Math.max(4, Math.round((d.actual / maxVal) * 100));
+                return `
+                  <div class="flex-1 flex flex-col items-center justify-end h-full group cursor-pointer" data-dash-perf-line="${esc(d.name)}" title="Click to view ${esc(d.name)} chart">
+                    <span class="mb-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-black tabular-nums ${d.eff < 70 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-50 text-emerald-700'}">${formatEff(d.eff)}</span>
+                    <div class="w-full flex items-end justify-center gap-0.5 sm:gap-1 h-[80%]">
+                      <div class="w-1/2 max-w-[26px] flex flex-col items-center justify-end h-full">
+                        <span class="text-[8px] sm:text-[9px] font-bold text-slate-500 tabular-nums leading-none mb-1">${fmt(d.target)}</span>
+                        <div class="w-full rounded-t-md bg-slate-200 border border-slate-300/70 transition-all duration-300" style="height:${targetPct}%"></div>
+                      </div>
+                      <div class="w-1/2 max-w-[26px] flex flex-col items-center justify-end h-full">
+                        <span class="text-[8px] sm:text-[9px] font-extrabold tabular-nums leading-none mb-1 ${d.isBehind ? 'text-rose-600' : 'text-emerald-700'}">${fmt(d.actual)}</span>
+                        <div class="w-full rounded-t-md shadow-sm transition-all duration-300 ${d.isBehind ? 'bg-gradient-to-t from-rose-600 to-rose-400' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'} group-hover:brightness-110" style="height:${actualPct}%"></div>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <div class="flex items-start justify-between gap-2 sm:gap-4 px-1 sm:px-4 mt-2">
+              ${periodData.map(d => `
+                <div class="flex-1 text-center cursor-pointer" data-dash-perf-line="${esc(d.name)}">
+                  <div class="text-[10px] sm:text-xs font-black text-slate-800 truncate">${esc(d.name)}</div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          allLinesEl.querySelectorAll('[data-dash-perf-line]').forEach(el => {
+            el.addEventListener('click', () => openPerfModal(el.dataset.dashPerfLine));
+          });
+        }
+
+        // Efficiency Dashboard
+        document.querySelectorAll('.eff-period-btn').forEach(btn => {
+          const active = btn.dataset.effPeriod === effPeriod;
+          btn.className = active
+            ? 'eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#0c2d57] text-white shadow-sm transition'
+            : 'eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-slate-600 hover:bg-white transition';
+        });
+        const effPeriodLabel = effPeriod === 'weekly' ? 'Weekly (7 Days)' : effPeriod === 'monthly' ? 'Monthly' : 'Daily';
+        if ($('effDashSubtitle')) {
+          $('effDashSubtitle').textContent = `${effPeriodLabel} · Weighted Average (Total Produced Mins ÷ Total Available Mins) · Standard 70%`;
+        }
+
+        const effAgg = aggregateLinesForPeriod(effPeriod);
+        let totalProducedMins = 0;
+        let totalAvailableMins = 0;
+        effAgg.forEach(d => {
+          totalProducedMins += d.prodMins;
+          totalAvailableMins += d.availMins;
+        });
+        const avgEff = totalAvailableMins > 0 ? Math.min(150, Math.round((totalProducedMins / totalAvailableMins) * 10000) / 100) : 0;
+        const sorted = [...effAgg].sort((a, b) => b.eff - a.eff);
+        const topLine = sorted[0];
+        const lowLine = sorted[sorted.length - 1];
+        const onStdCount = effAgg.filter(d => d.eff >= 70).length;
+
+        $('effDashKpis').innerHTML = `
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-center">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Overall Efficiency</div>
+            <div class="text-2xl font-black tabular-nums ${avgEff < 70 ? 'text-amber-600' : 'text-emerald-700'}">${formatEff(avgEff)}</div>
+            <div class="text-[9px] font-bold text-slate-400 mt-0.5 tabular-nums">${fmt(Math.round(totalProducedMins))} / ${fmt(Math.round(totalAvailableMins))} mins</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-center">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Meeting 70% Std</div>
+            <div class="text-2xl font-black text-[#0c2d57] tabular-nums">${onStdCount} / ${effAgg.length}</div>
+            <div class="text-[9px] font-bold text-slate-400 mt-0.5">${effPeriodLabel}</div>
+          </div>
+          <div class="rounded-xl bg-emerald-50/80 border border-emerald-200 p-3 text-center">
+            <div class="text-[10px] font-bold uppercase text-emerald-700">Highest Line</div>
+            <div class="text-base font-black text-emerald-800 tabular-nums mt-0.5">${topLine ? `${esc(topLine.name)} (${formatEff(topLine.eff)})` : '-'}</div>
+            <div class="text-[9px] font-bold text-emerald-600/80 mt-0.5">${topLine ? `MP:${topLine.mp} · SMV:${topLine.smv}` : ''}</div>
+          </div>
+          <div class="rounded-xl bg-amber-50/80 border border-amber-200 p-3 text-center">
+            <div class="text-[10px] font-bold uppercase text-amber-700">Lowest Line</div>
+            <div class="text-base font-black text-amber-800 tabular-nums mt-0.5">${lowLine ? `${esc(lowLine.name)} (${formatEff(lowLine.eff)})` : '-'}</div>
+            <div class="text-[9px] font-bold text-amber-600/80 mt-0.5">${lowLine ? `MP:${lowLine.mp} · SMV:${lowLine.smv}` : ''}</div>
+          </div>
+        `;
+
+        const effDashChart = $('effDashChart');
+        if (!sorted.length) {
+          effDashChart.innerHTML = `<div class="h-56 flex items-center justify-center text-xs font-bold text-slate-400 border-b-2 border-slate-200">No efficiency records yet.</div>`;
+        } else {
+          const maxEff = Math.max(100, ...sorted.map(d => d.eff));
+          const stdPct = Math.min(100, Math.round((70 / maxEff) * 100));
+          effDashChart.innerHTML = `
+            <div class="relative h-56 flex items-end justify-between gap-2 sm:gap-4 px-2 border-b-2 border-slate-300">
+              <div class="absolute left-0 right-0 border-t-2 border-dashed border-amber-500/80 z-10 pointer-events-none" style="bottom:${stdPct}%">
+                <span class="absolute -top-5 right-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold">Target: 70%</span>
+              </div>
+              ${sorted.map(d => {
+                const isLow = d.eff < 70;
+                const hPct = Math.max(4, Math.round((d.eff / maxEff) * 100));
+                return `
+                  <div class="flex-1 flex flex-col items-center justify-end h-full relative z-20 cursor-pointer group" data-eff-bar="${esc(d.name)}">
+                    <span class="text-[10px] sm:text-[11px] font-black tabular-nums mb-1 ${isLow ? 'text-amber-700' : 'text-emerald-700'}">${formatEff(d.eff)}</span>
+                    <div class="w-full max-w-[48px] rounded-t-lg shadow-sm transition-all duration-300 ${isLow ? 'bg-gradient-to-t from-amber-500 to-amber-300' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'} group-hover:brightness-110" style="height:${hPct}%"></div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <div class="flex items-start justify-between gap-2 sm:gap-4 px-2 mt-2">
+              ${sorted.map(d => `
+                <div class="flex-1 text-center cursor-pointer" data-eff-bar="${esc(d.name)}">
+                  <div class="text-[10px] font-extrabold text-slate-700 truncate">${esc(d.name)}</div>
+                  <div class="text-[9px] font-semibold text-slate-400 tabular-nums">MP:${d.mp}</div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          effDashChart.querySelectorAll('[data-eff-bar]').forEach(el => {
+            el.addEventListener('click', () => openPerfModal(el.dataset.effBar));
+          });
+        }
+      }
+
+      // ==================== OPERATOR HUB ====================
+      function renderOperatorHub() {
+        const loginPanel = $('loginPanel');
+        const wsPanel = $('workspacePanel');
+        if (!currentUser) {
+          loginPanel?.classList.remove('hidden');
+          wsPanel?.classList.add('hidden');
+          wsPanel?.classList.remove('flex');
+          return;
+        }
+        loginPanel?.classList.add('hidden');
+        wsPanel?.classList.remove('hidden');
+        wsPanel?.classList.add('flex');
+
+        const isAdmin = currentUser.role === 'admin';
+        const isPastDate = activeDate < getTodayKey();
+        const pastBanner = $('pastDateWarningBanner');
+        if (pastBanner) {
+          pastBanner.classList.toggle('hidden', !isPastDate);
+          if (isPastDate && $('pastDateWarningText')) {
+            $('pastDateWarningText').textContent = formatDateReadable(activeDate);
+          }
+        }
+        $('sessionAvatar').textContent = isAdmin ? 'IE' : 'LL';
+        $('sessionUserName').textContent = currentUser.name;
+        $('sessionRoleBadge').textContent = isAdmin ? 'ADMIN IE' : 'LINE LEADER';
+        $('sessionLineText').textContent = isAdmin
+          ? `Full Access · Date ${formatDateReadable(activeDate)}`
+          : `Assigned: ${currentUser.assignedLine || 'Not assigned yet'} · Date ${formatDateReadable(activeDate)}`;
+        $('btnOpenAccounts')?.classList.toggle('hidden', !isAdmin);
+        $('adminLineBar')?.classList.toggle('hidden', !isAdmin);
+
+        const rec = getActiveRecord();
+        if (isAdmin) {
+          const pills = $('adminLinePills');
+          pills.innerHTML = rec.lines.length
+            ? rec.lines.map(l => `
+                <button type="button" data-select-line="${esc(l.name)}" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap shrink-0 transition ${l.name === activeLineName ? 'bg-[#0c2d57] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">${esc(l.name)}</button>
+              `).join('')
+            : `<span class="text-xs font-semibold text-slate-400">No lines created yet. Line Leaders will create lines on first login.</span>`;
+          pills.querySelectorAll('[data-select-line]').forEach(b => {
+            b.addEventListener('click', () => {
+              activeLineName = b.dataset.selectLine;
+              isEditingLineInfo = false;
+              renderOperatorHub();
+            });
+          });
+        } else if (currentUser.assignedLine) {
+          const curInfo = getLineBaseInfo(activeLineName);
+          const assignedInfo = getLineBaseInfo(currentUser.assignedLine);
+          const activeExists = rec.lines.some(l => l.name === activeLineName);
+          if (!activeExists || curInfo.base !== assignedInfo.base) {
+            activeLineName = currentUser.assignedLine;
+          }
+        }
+
+        const line = rec.lines.find(l => l.name === activeLineName) || rec.lines[0];
+        const btnDual = $('btnActivateDualStyle');
+        const subSwitchBar = $('lineSubSwitchBar');
+        const hourPillsEl = $('opHourPills');
+        if (!line) {
+          btnDual?.classList.add('hidden');
+          subSwitchBar?.classList.add('hidden');
+          if (hourPillsEl) hourPillsEl.innerHTML = '';
+          $('opLineTitle').textContent = 'NO LINE';
+          $('opLineMeta').innerHTML = 'No line assigned or created for this date. <button id="btnInlineCreateLine" type="button" class="ml-1 underline font-extrabold text-[#0c2d57] hover:text-sky-800">Click here to Create / Setup Line</button>';
+          $('btnInlineCreateLine')?.addEventListener('click', openFirstLoginSetupModal);
+          $('opActualCount').textContent = '0';
+          $('opTargetCount').textContent = '/ 0 PCS';
+          $('btnDeleteLine')?.classList.add('hidden');
+          document.querySelectorAll('.op-delta-btn, #btnResetLine').forEach(btn => {
+            btn.disabled = true;
+            btn.classList.add('opacity-40', 'cursor-not-allowed');
+          });
+          return;
+        }
+        activeLineName = line.name;
+
+        // Tampilkan tombol aktivasi Dual-Style hanya untuk line normal
+        const lineInfo = getLineBaseInfo(line.name);
+        const isNormalLine = lineInfo.type === 'normal';
+        btnDual?.classList.toggle('hidden', !isNormalLine);
+
+        // Tampilkan tab Dual-Style (A/B) di atas counter output
+        if (subSwitchBar) {
+          if (lineInfo.type === 'dual') {
+            const siblings = rec.lines
+              .filter(l => {
+                const inf = getLineBaseInfo(l.name);
+                return inf.type === lineInfo.type && inf.base === lineInfo.base;
+              })
+              .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
+
+            if (siblings.length > 1) {
+              const labelText = 'Dual-Style:';
+              subSwitchBar.classList.remove('hidden');
+              subSwitchBar.innerHTML = `
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mr-1">${labelText}</span>
+                ${siblings.map(s => `
+                  <button type="button" data-sub-line="${esc(s.name)}" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${s.name === activeLineName ? 'bg-[#0c2d57] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">
+                    ${esc(s.name)}
+                  </button>
+                `).join('')}
+              `;
+              subSwitchBar.querySelectorAll('[data-sub-line]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                  activeLineName = btn.dataset.subLine;
+                  isEditingLineInfo = false;
+                  selectedInputHour = null;
+                  renderOperatorHub();
+                });
+              });
+            } else {
+              subSwitchBar.classList.add('hidden');
+            }
+          } else {
+            subSwitchBar.classList.add('hidden');
+          }
+        }
+        const m = calcLineMetrics(line, getActiveHour());
+        const isBehind = m.variance < 0;
+        const pct = line.target > 0 ? Math.min(100, Math.round((m.actual / line.target) * 100)) : 0;
+
+        $('opLineTitle').textContent = line.name;
+        $('opLineMeta').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader} · MP:${line.mp} · SMV:${line.smv} · EFF:${formatEff(m.eff)}`;
+        const opStatusBadge = $('opStatusBadge');
+        if (opStatusBadge) {
+          opStatusBadge.textContent = isBehind ? 'Attention' : 'Complete';
+          opStatusBadge.className = `px-3 py-1 rounded-full text-xs font-extrabold uppercase ${isBehind ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}`;
+        }
+        $('opActualCount').textContent = fmt(m.actual);
+        $('opTargetCount').textContent = `/ ${fmt(line.target)} PCS`;
+        const opProgressBar = $('opProgressBar');
+        if (opProgressBar) {
+          opProgressBar.style.width = `${pct}%`;
+          opProgressBar.className = `h-full rounded-full transition-all duration-300 ${isBehind ? 'bg-rose-500' : 'bg-emerald-500'}`;
+        }
+        $('opGapText').textContent = `Gap: ${fmt(Math.max(0, (Number(line.target) || 0) - m.actual))} PCS`;
+        $('opAchievedPct').textContent = `${pct}%`;
+        $('opTargetPerHour').textContent = fmt(m.perHour);
+        $('opPresentLabel').textContent = `Target (HR ${m.hr})`;
+        $('opPresentTarget').textContent = fmt(m.presentTarget);
+        const opVarianceBox = $('opVarianceBox');
+        if (opVarianceBox) {
+          opVarianceBox.className = `rounded-xl border p-2.5 text-center ${isBehind ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'}`;
+        }
+        $('opVarianceVal').textContent = isBehind ? fmt(m.variance) : `+${fmt(m.variance)}`;
+
+        // Render Hour Selector Pills dengan rentang waktu
+        const maxHourSlot = Math.max(1, Math.min(12, Math.ceil(Number(line.wh) || 8)));
+        const startHrOffset = Math.max(1, Math.floor(Number(line.startHr) || 1));
+        const activeHrNow = Math.min(maxHourSlot, Math.max(1, getActiveHour() - startHrOffset + 1));
+        if (!selectedInputHour || selectedInputHour < 1 || selectedInputHour > maxHourSlot) {
+          selectedInputHour = activeHrNow;
+        }
+        const slotsArr = normalizeHourlyArray(line.hourlyActuals, line.wh);
+        const selDisplayHr = startHrOffset + selectedInputHour - 1;
+        const selRangeEl = $('opSelectedHourRange');
+        if (selRangeEl) {
+          const isCurrentHr = selectedInputHour === activeHrNow;
+          selRangeEl.textContent = `HR ${selDisplayHr} · ${getHourTimeRange(selDisplayHr)}${isCurrentHr ? ' (Jam Saat Ini)' : ' (Koreksi)'}`;
+        }
+        if (hourPillsEl) {
+          hourPillsEl.innerHTML = Array.from({ length: maxHourSlot }, (_, idx) => {
+            const hr = idx + 1;
+            const displayHr = startHrOffset + idx;
+            const val = slotsArr[idx] || 0;
+            const isSel = hr === selectedInputHour;
+            const isNow = hr === activeHrNow;
+            return `
+              <button type="button" data-input-hr="${hr}" class="px-2.5 py-1.5 rounded-xl border text-left shrink-0 transition ${
+                isSel
+                  ? 'bg-[#0c2d57] border-[#0c2d57] text-white shadow-sm'
+                  : 'bg-white border-slate-200 text-slate-700 hover:bg-sky-50'
+              }">
+                <div class="flex items-center gap-1">
+                  <span class="text-[11px] font-black">HR ${displayHr}</span>
+                  ${isNow ? `<span class="w-1.5 h-1.5 rounded-full ${isSel ? 'bg-emerald-400' : 'bg-emerald-500'}" title="Jam saat ini"></span>` : ''}
+                </div>
+                <div class="text-[9px] font-bold tabular-nums ${isSel ? 'text-sky-200' : 'text-slate-400'}">${getHourTimeRange(displayHr)}</div>
+                <div class="text-[10px] font-extrabold tabular-nums mt-0.5 ${isSel ? 'text-amber-300' : 'text-emerald-700'}">${fmt(val)} pcs</div>
+              </button>
+            `;
+          }).join('');
+          hourPillsEl.querySelectorAll('[data-input-hr]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              selectedInputHour = Number(btn.dataset.inputHr);
+              renderOperatorHub();
+            });
+          });
+        }
+
+        $('btnDeleteLine')?.classList.toggle('hidden', !isAdmin);
+        document.querySelectorAll('.op-delta-btn, #btnResetLine').forEach(btn => {
+          btn.disabled = false;
+          btn.classList.remove('opacity-40', 'cursor-not-allowed');
+        });
+
+        const editFields = [
+          ['editBuyer', line.buyer],
+          ['editStyle', line.style],
+          ['editLeader', line.leader],
+          ['editMp', line.mp],
+          ['editSmv', line.smv],
+          ['editTarget', line.target],
+          ['editWh', line.wh],
+          ['editStartHr', line.startHr ?? 1],
+          ['editEndHr', line.endHr ?? line.wh ?? 8]
+        ];
+        editFields.forEach(([id, val]) => {
+          const el = $(id);
+          if (!el) return;
+          el.value = val ?? '';
+          el.disabled = !isEditingLineInfo;
+          el.readOnly = !isEditingLineInfo;
+          el.classList.toggle('bg-slate-100', !isEditingLineInfo);
+          el.classList.toggle('bg-white', isEditingLineInfo);
+        });
+
+        const toggleBtn = $('btnToggleEditLineInfo');
+        if (toggleBtn) {
+          toggleBtn.textContent = isEditingLineInfo ? 'Cancel' : 'Edit Info';
+          toggleBtn.className = isEditingLineInfo
+            ? 'px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-extrabold uppercase'
+            : 'px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-[11px] font-extrabold uppercase';
+        }
+        $('btnSaveLineInfo')?.classList.toggle('hidden', !isEditingLineInfo);
+
+        const logEl = $('opActivityLog');
+        const lineLogs = (rec.logs || []).filter(x => x.line === line.name).slice(0, 12);
+        logEl.innerHTML = lineLogs.length === 0
+          ? `<div class="text-xs text-slate-400 italic text-center py-6">No updates recorded for ${esc(line.name)} yet.</div>`
+          : lineLogs.map(x => `
+              <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                <span class="font-extrabold ${x.change.startsWith('-') ? 'text-rose-600' : 'text-emerald-700'}">${esc(x.change)}</span>
+                <span class="font-bold text-slate-700 tabular-nums">Total: ${fmt(x.total)}</span>
+                <span class="text-[10px] font-semibold text-slate-400 tabular-nums">${esc(x.time)}</span>
+              </div>
+            `).join('');
+      }
+
+      // ==================== ACCOUNTS MODAL (WITH ADMIN SWAP/REASSIGN) ====================
+      function renderAccountsModalList() {
+        const el = $('accountsList');
+        if (!el) return;
+        const rec = getActiveRecord();
+        const lineNames = rec.lines.map(l => l.name);
+
+        el.innerHTML = accounts.map(a => {
+          const isProtected = a.username.toLowerCase() === 'admin.ie' || a.username === 'admin' || (currentUser && a.username === currentUser.username);
+          const isLineLeader = a.role === 'operator';
+          const lineOptions = [
+            `<option value="" ${!a.assignedLine ? 'selected' : ''}>-- Unassigned --</option>`,
+            ...lineNames.map(ln => `<option value="${esc(ln)}" ${a.assignedLine === ln ? 'selected' : ''}>${esc(ln)}</option>`)
+          ].join('');
+
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <div class="min-w-0">
+                <div class="font-extrabold text-slate-800">${esc(a.name)} <span class="text-slate-400">(${esc(a.username)})</span></div>
+                <div class="text-[10px] font-bold text-slate-500 uppercase">
+                  ${isLineLeader ? 'Line Leader' : 'Admin IE'} &middot; PIN: <span class="font-mono text-slate-700">${esc(a.pin)}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${isLineLeader ? `
+                  <select data-assign-user="${esc(a.username)}" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-extrabold text-[#0c2d57] focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" title="Swap or Reassign Line">
+                    ${lineOptions}
+                  </select>
+                ` : `<span class="px-2 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-[10px] font-extrabold">ALL LINES</span>`}
+                ${!isProtected ? `<button type="button" data-del-acc="${esc(a.username)}" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-[10px] uppercase">Del</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        el.querySelectorAll('[data-assign-user]').forEach(sel => {
+          sel.addEventListener('change', () => {
+            const targetUsername = sel.dataset.assignUser;
+            const newLine = sel.value || null;
+            const acc = accounts.find(x => x.username === targetUsername);
+            if (!acc) return;
+
+            const oldLine = acc.assignedLine || null;
+            if (oldLine === newLine) return;
+
+            let swappedWith = null;
+            if (newLine) {
+              const other = accounts.find(x => x.role === 'operator' && x.username !== acc.username && x.assignedLine === newLine);
+              if (other) {
+                other.assignedLine = oldLine;
+                swappedWith = other;
+              }
+            }
+            acc.assignedLine = newLine;
+
+            const activeLines = getActiveRecord().lines;
+            if (newLine) {
+              const lnObj = activeLines.find(l => l.name === newLine);
+              if (lnObj) lnObj.leader = acc.name;
+            }
+            if (swappedWith && oldLine) {
+              const oldLnObj = activeLines.find(l => l.name === oldLine);
+              if (oldLnObj) oldLnObj.leader = swappedWith.name;
+            }
+
+            if (currentUser && currentUser.username === acc.username && acc.assignedLine) {
+              activeLineName = acc.assignedLine;
+            }
+
+            persistState();
+            renderAccountsModalList();
+            renderAll();
+            if (swappedWith) {
+              showToast(`Swapped: ${acc.name} (${newLine}) ↔ ${swappedWith.name} (${oldLine || 'Unassigned'})`);
+            } else {
+              showToast(`${acc.name} assigned to ${newLine || 'Unassigned'}`);
+            }
+          });
+        });
+
+        el.querySelectorAll('[data-del-acc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const uname = btn.dataset.delAcc;
+            accounts = accounts.filter(a => a.username !== uname);
+            persistState();
+            renderAccountsModalList();
+            showToast(`Account ${uname} deleted.`);
+          });
+        });
+      }
+
+      // ==================== FIRST-LOGIN SETUP MODAL ====================
+      function openFirstLoginSetupModal() {
+        if ($('setupLineInput')) $('setupLineInput').value = '';
+        if ($('setupBuyer')) $('setupBuyer').value = '';
+        if ($('setupStyle')) $('setupStyle').value = '';
+        if ($('setupMp')) $('setupMp').value = 25;
+        if ($('setupSmv')) $('setupSmv').value = 12;
+        if ($('setupWh')) $('setupWh').value = 8;
+        const autoTarget = calcAutoDailyTarget(25, 8, 12);
+        if ($('setupTarget')) $('setupTarget').value = autoTarget ?? 400;
+        const m = $('firstLoginSetupModal');
+        m?.classList.remove('hidden');
+        m?.classList.add('flex');
+      }
+
+      function closeFirstLoginSetupModal() {
+        const m = $('firstLoginSetupModal');
+        m?.classList.add('hidden');
+        m?.classList.remove('flex');
+      }
+
+      // ==================== PERFORMANCE MODAL ====================
+      function openPerfModal(lineName = null) {
+        currentPerfModalLine = lineName;
+        const modal = $('perfModal');
+        if (!modal) return;
+        const rec = getActiveRecord();
+        const activeHr = getActiveHour();
+
+        document.querySelectorAll('.pm-period-btn').forEach(btn => {
+          const active = btn.dataset.pmPeriod === chartPeriod;
+          btn.className = active
+            ? 'pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-[#0c2d57] text-white shadow-sm transition'
+            : 'pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase text-slate-600 hover:bg-white transition';
+        });
+
+        const periodLabel = chartPeriod === 'weekly' ? 'Weekly (7 Days)' : chartPeriod === 'monthly' ? 'Monthly' : 'Daily';
+        const pillsEl = $('perfModalPills');
+        pillsEl.innerHTML = [
+          `<button type="button" data-pm-line="" class="pm-pill px-3 py-1 rounded-full text-xs font-extrabold whitespace-nowrap shrink-0 transition ${!lineName ? 'bg-[#0c2d57] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">All Lines</button>`,
+          ...rec.lines.map(l => `<button type="button" data-pm-line="${esc(l.name)}" class="pm-pill px-3 py-1 rounded-full text-xs font-extrabold whitespace-nowrap shrink-0 transition ${lineName === l.name ? 'bg-[#0c2d57] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">${esc(l.name)}</button>`)
+        ].join('');
+        pillsEl.querySelectorAll('.pm-pill').forEach(b => {
+          b.addEventListener('click', () => openPerfModal(b.dataset.pmLine || null));
+        });
+
+        const kpisEl = $('perfModalKpis');
+        const chartEl = $('perfModalChart');
+
+        if (!lineName) {
+          const data = aggregateLinesForPeriod(chartPeriod);
+          const totalPlan = data.reduce((s, d) => s + d.target, 0);
+          const totalAct = data.reduce((s, d) => s + d.actual, 0);
+          const totalProd = data.reduce((s, d) => s + d.prodMins, 0);
+          const totalAvail = data.reduce((s, d) => s + d.availMins, 0);
+          const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
+          const ach = totalPlan > 0 ? Math.round((totalAct / totalPlan) * 100) : 0;
+
+          $('perfModalSub').textContent = `Congol Overview · ${periodLabel}`;
+          $('perfModalTitle').textContent = 'All Lines Performance';
+          $('perfChartCaption').textContent = `Actual vs ${periodLabel} Target (Date: ${formatDateReadable(activeDate)})`;
+
+          kpisEl.innerHTML = `
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Target</div><div class="text-lg font-black text-slate-800 tabular-nums">${fmt(totalPlan)}</div></div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Actual</div><div class="text-lg font-black text-[#0c2d57] tabular-nums">${fmt(totalAct)}</div></div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Achievement</div><div class="text-lg font-black text-emerald-700 tabular-nums">${ach}%</div></div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Avg Efficiency</div><div class="text-lg font-black ${avgEff < 70 ? 'text-amber-600' : 'text-emerald-700'} tabular-nums">${formatEff(avgEff)}</div></div>
+          `;
+
+          if (!data.length) {
+            chartEl.innerHTML = `<div class="h-56 flex items-center justify-center text-xs font-bold text-slate-400">No line data available.</div>`;
+          } else {
+            const maxVal = Math.max(...data.map(d => Math.max(d.actual, d.target)), 100);
+            chartEl.innerHTML = `
+              <div class="h-56 flex items-end justify-between gap-2 sm:gap-3 px-2 border-b-2 border-slate-300">
+                ${data.map(d => {
+                  const hPct = Math.max(4, Math.round((d.actual / maxVal) * 100));
+                  return `
+                    <div class="flex-1 flex flex-col items-center justify-end h-full cursor-pointer group" data-pm-bar="${esc(d.name)}">
+                      <span class="text-[10px] font-black tabular-nums mb-1 ${d.isBehind ? 'text-rose-600' : 'text-emerald-700'}">${fmt(d.actual)}</span>
+                      <div class="w-full max-w-[44px] rounded-t-lg shadow-sm transition-all ${d.isBehind ? 'bg-gradient-to-t from-rose-600 to-rose-400' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'} group-hover:brightness-110" style="height:${hPct}%;"></div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <div class="flex items-center justify-between gap-2 sm:gap-3 px-2 mt-2">
+                ${data.map(d => `<div class="flex-1 text-center text-[10px] font-extrabold text-slate-600 truncate cursor-pointer" data-pm-bar="${esc(d.name)}">${esc(d.name)}</div>`).join('')}
+              </div>
+            `;
+            chartEl.querySelectorAll('[data-pm-bar]').forEach(el => {
+              el.addEventListener('click', () => openPerfModal(el.dataset.pmBar));
+            });
+          }
+        } else {
+          // Cek apakah nama yang diklik adalah grup Dual-Style (mis. "LINE 1" yang memiliki "LINE 1A" & "LINE 1B")
+          const dualMembers = rec.lines
+            .filter(l => {
+              const inf = getLineBaseInfo(l.name);
+              return inf.type === 'dual' && inf.base === String(lineName).trim().toUpperCase();
+            })
+            .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
+
+          if (dualMembers.length > 1) {
+            let totalAct = 0, totalPresentTgt = 0, totalDailyTgt = 0, totalProd = 0, totalAvail = 0, totalMp = 0;
+            const memberCards = dualMembers.map(dm => {
+              const dmM = calcLineMetrics(dm, activeHr);
+              totalAct += dmM.actual;
+              totalPresentTgt += dmM.presentTarget;
+              totalDailyTgt += Number(dm.target) || 0;
+              totalProd += dmM.producedMins;
+              totalAvail += dmM.availableMins;
+              totalMp += Number(dm.mp) || 0;
+              const isBehindDm = dmM.variance < 0;
+              const pctDm = dmM.presentTarget > 0 ? Math.min(100, Math.round((dmM.actual / dmM.presentTarget) * 100)) : 0;
+              const dmStartHr = Number(dm.startHr) || 1;
+              const dmEndHr = Number(dm.endHr) || (Number(dm.wh) || 8);
+              const dmRangeTxt = `J${dmStartHr}-${dmEndHr} (${dm.wh}H)`;
+              return `
+                <div class="rounded-2xl bg-white border border-slate-200 p-4 flex flex-col gap-2.5 shadow-sm">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="text-base font-black text-[#0c2d57]">${esc(dm.name)}</div>
+                      <div class="text-[11px] font-bold text-slate-500">${esc(dm.buyer)} &middot; ${esc(dm.style)}</div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${isBehindDm ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${isBehindDm ? 'Attention' : 'Complete'}</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5 text-[11px] font-semibold text-slate-600">
+                    <div>MP: <strong>${dm.mp}</strong> &middot; SMV: <strong>${dm.smv}</strong> &middot; EFF: <strong class="${dmM.eff < 70 ? 'text-amber-600' : 'text-emerald-700'}">${formatEff(dmM.eff)}</strong></div>
+                    <div class="text-[10px] font-bold text-[#0c2d57]">Jam: ${dmRangeTxt}</div>
+                  </div>
+                  <div class="flex items-baseline justify-between pt-1">
+                    <div class="text-2xl font-black text-slate-800 tabular-nums">${fmt(dmM.actual)} <span class="text-xs font-bold text-slate-400">/ ${fmt(dmM.presentTarget)}</span></div>
+                    <div class="text-right">
+                      <div class="text-[9px] font-bold uppercase text-slate-400">Daily Target</div>
+                      <div class="text-sm font-black text-[#0c2d57] tabular-nums">${fmt(dm.target)}</div>
+                    </div>
+                  </div>
+                  <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-full rounded-full ${isBehindDm ? 'bg-rose-500' : 'bg-emerald-500'}" style="width:${pctDm}%"></div>
+                  </div>
+                  <div class="flex items-center justify-between text-[10px] font-bold">
+                    <span class="${isBehindDm ? 'text-rose-600' : 'text-emerald-700'} tabular-nums">${isBehindDm ? fmt(dmM.variance) : '+' + fmt(dmM.variance)} PCS</span>
+                    <button type="button" data-open-sub-chart="${esc(dm.name)}" class="text-[#0c2d57] underline font-extrabold hover:text-sky-800">Lihat Grafik Jam &rarr;</button>
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+            const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 10000) / 100) : 0;
+            const totalVar = totalAct - totalPresentTgt;
+            const isBehindTotal = totalVar < 0;
+
+            $('perfModalSub').textContent = `Dual-Style Breakdown · MP Total: ${totalMp} · ${formatDateReadable(activeDate)}`;
+            $('perfModalTitle').textContent = `${lineName} — Pecah Line (A & B)`;
+            $('perfChartCaption').textContent = `Keterangan dua sub-line untuk ${lineName} (klik "Lihat Grafik Jam" untuk melihat detail per jam masing-masing)`;
+
+            kpisEl.innerHTML = `
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Actual / Tgt</div><div class="text-base sm:text-lg font-black text-slate-800 tabular-nums">${fmt(totalAct)} / ${fmt(totalPresentTgt)}</div></div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Daily Target (A+B)</div><div class="text-base sm:text-lg font-black text-[#0c2d57] tabular-nums">${fmt(totalDailyTgt)}</div></div>
+              <div class="rounded-xl ${isBehindTotal ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'} border p-2.5 text-center"><div class="text-[10px] font-bold uppercase opacity-75">Total Variance</div><div class="text-base sm:text-lg font-black tabular-nums">${isBehindTotal ? fmt(totalVar) : '+' + fmt(totalVar)}</div></div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Avg Efficiency</div><div class="text-base sm:text-lg font-black ${avgEff < 70 ? 'text-amber-600' : 'text-emerald-700'} tabular-nums">${formatEff(avgEff)}</div></div>
+            `;
+
+            chartEl.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${memberCards}</div>`;
+            chartEl.querySelectorAll('[data-open-sub-chart]').forEach(btn => {
+              btn.addEventListener('click', () => openPerfModal(btn.dataset.openSubChart));
+            });
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            return;
+          }
+
+          const line = rec.lines.find(l => l.name === lineName) || rec.lines[0];
+          if (!line) return;
+          const m = calcLineMetrics(line, activeHr);
+          const isBehind = m.variance < 0;
+
+          $('perfModalSub').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader} · ${formatDateReadable(activeDate)}`;
+          $('perfModalTitle').textContent = `${line.name} — Hourly Performance`;
+          $('perfChartCaption').textContent = `Output per Hour vs Target/Hr (${fmt(m.perHour)} PCS/hr)`;
+
+          kpisEl.innerHTML = `
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Actual / Target</div><div class="text-base sm:text-lg font-black text-slate-800 tabular-nums">${fmt(m.actual)} / ${fmt(m.presentTarget)}</div></div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Target / Hr</div><div class="text-base sm:text-lg font-black text-[#0c2d57] tabular-nums">${fmt(m.perHour)}</div></div>
+            <div class="rounded-xl ${isBehind ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'} border p-2.5 text-center"><div class="text-[10px] font-bold uppercase opacity-75">Variance</div><div class="text-base sm:text-lg font-black tabular-nums">${isBehind ? fmt(m.variance) : '+' + fmt(m.variance)}</div></div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Efficiency</div><div class="text-base sm:text-lg font-black ${m.eff < 70 ? 'text-amber-600' : 'text-emerald-700'} tabular-nums">${formatEff(m.eff)}</div></div>
+          `;
+
+          const maxVal = Math.max(m.exactPerHour * 1.25, ...m.slots, 10);
+          const targetLinePct = Math.min(100, Math.round((m.exactPerHour / maxVal) * 100));
+          const startHrOffsetModal = Math.max(1, Math.floor(Number(line.startHr) || 1));
+          chartEl.innerHTML = `
+            <div class="relative h-56 flex items-end justify-between gap-2 sm:gap-3 px-2 border-b-2 border-slate-300">
+              <div class="absolute left-0 right-0 border-t-2 border-dashed border-amber-500/80 z-10 pointer-events-none" style="bottom:${targetLinePct}%">
+                <span class="absolute -top-5 right-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold tabular-nums">Target: ${fmt(m.perHour)}</span>
+              </div>
+              ${m.slots.map((val, idx) => {
+                const hr = startHrOffsetModal + idx;
+                const isFuture = hr > activeHr && val === 0;
+                const isBehindHr = val < m.exactPerHour;
+                const hPct = isFuture ? 0 : Math.max(4, Math.round((val / maxVal) * 100));
+                return `
+                  <div class="flex-1 flex flex-col items-center justify-end h-full relative z-20">
+                    <span class="text-[10px] font-black tabular-nums mb-1 ${isFuture ? 'text-slate-300' : isBehindHr ? 'text-rose-600' : 'text-emerald-700'}">${isFuture ? '-' : fmt(val)}</span>
+                    <div class="w-full max-w-[44px] rounded-t-lg shadow-sm transition-all ${isFuture ? 'bg-slate-200 opacity-40' : isBehindHr ? 'bg-gradient-to-t from-rose-600 to-rose-400' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'}" style="height:${hPct}%;"></div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <div class="flex items-center justify-between gap-2 sm:gap-3 px-2 mt-2">
+              ${m.slots.map((_, idx) => {
+                const hr = startHrOffsetModal + idx;
+                return `<div class="flex-1 text-center"><span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${hr === activeHr ? 'bg-[#0c2d57] text-white' : 'text-slate-500'}">HR ${hr}</span></div>`;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closePerfModal() {
+        const modal = $('perfModal');
+        modal?.classList.add('hidden');
+        modal?.classList.remove('flex');
+      }
+
+      function renderAll() {
+        renderDashboard();
+        renderOperatorHub();
+      }
+
+      // ==================== EVENT BINDINGS ====================
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.addEventListener('click', () => setMode(btn.dataset.mode));
+      });
+
+      $('btnBannerBackToday')?.addEventListener('click', () => {
+        activeDate = getTodayKey();
+        isEditingLineInfo = false;
+        selectedInputHour = null;
+        renderAll();
+        showToast(`Kembali ke data hari ini (${formatDateReadable(activeDate)})`);
+      });
+
+      // Dashboard Date Picker
+      $('dashDatePicker')?.addEventListener('change', (e) => {
+        const picked = e.target.value;
+        if (!picked) return;
+        activeDate = picked;
+        isEditingLineInfo = false;
+        selectedInputHour = null;
+        renderAll();
+        const hasLines = recordsByDate[activeDate] && recordsByDate[activeDate].lines && recordsByDate[activeDate].lines.length > 0;
+        showToast(hasLines
+          ? `Menampilkan data tanggal ${formatDateReadable(activeDate)}`
+          : `Belum ada data tersimpan pada tanggal ${formatDateReadable(activeDate)}`
+        );
+      });
+      $('btnDashToday')?.addEventListener('click', () => {
+        const todayKey = getTodayKey();
+        if (activeDate === todayKey) return;
+        activeDate = todayKey;
+        isEditingLineInfo = false;
+        selectedInputHour = null;
+        renderAll();
+        showToast(`Kembali ke data hari ini (${formatDateReadable(activeDate)})`);
+      });
+
+      // Export menu
+      $('btnDashExport')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        $('exportMenu')?.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.export-period-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          exportPeriod = btn.dataset.exportPeriod;
+          document.querySelectorAll('.export-period-btn').forEach(b => {
+            const active = b.dataset.exportPeriod === exportPeriod;
+            b.className = active
+              ? 'export-period-btn py-1 rounded-lg text-[10px] font-extrabold uppercase bg-[#0c2d57] text-white transition'
+              : 'export-period-btn py-1 rounded-lg text-[10px] font-extrabold uppercase text-slate-600 hover:bg-white transition';
+          });
+        });
+      });
+      $('btnExportPdf')?.addEventListener('click', () => {
+        $('exportMenu')?.classList.add('hidden');
+        exportPdfReport();
+      });
+      $('btnExportXlsChart')?.addEventListener('click', () => {
+        $('exportMenu')?.classList.add('hidden');
+        exportExcelWithChart();
+      });
+      $('btnExportCsv')?.addEventListener('click', () => {
+        $('exportMenu')?.classList.add('hidden');
+        exportCsvReport();
+      });
+      document.addEventListener('click', (e) => {
+        const menu = $('exportMenu');
+        const btn = $('btnDashExport');
+        if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) menu.classList.add('hidden');
+      });
+
+      $('btnOpenAllLinesPerf')?.addEventListener('click', () => openPerfModal(null));
+      $('btnClosePerfModal')?.addEventListener('click', closePerfModal);
+      $('perfModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'perfModal') closePerfModal();
+      });
+
+      document.querySelectorAll('.dash-period-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          chartPeriod = btn.dataset.dashPeriod;
+          renderDashboard();
+        });
+      });
+
+      document.querySelectorAll('.eff-period-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          effPeriod = btn.dataset.effPeriod;
+          renderDashboard();
+        });
+      });
+
+      document.querySelectorAll('.pm-period-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          chartPeriod = btn.dataset.pmPeriod;
+          renderDashboard();
+          openPerfModal(currentPerfModalLine);
+        });
+      });
+
+      let pastDateEditUnlockedFor = null;
+
+      function confirmPastDateAction(actionLabel) {
+        if (activeDate >= getTodayKey()) return true;
+        if (pastDateEditUnlockedFor === activeDate) return true;
+        showToast(`⚠️ Mode Arsip (${formatDateReadable(activeDate)}): Klik sekali lagi untuk ${actionLabel}.`);
+        pastDateEditUnlockedFor = activeDate;
+        return false;
+      }
+
+      document.querySelectorAll('.pin-key').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const input = $('loginPin');
+          if (input && input.value.length < 6) input.value += btn.dataset.key;
+        });
+      });
+      $('btnPinClear')?.addEventListener('click', () => {
+        if ($('loginPin')) $('loginPin').value = '';
+      });
+
+      document.querySelectorAll('.quick-login-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const uname = (btn.dataset.quickLogin || '').toLowerCase();
+          const acc = accounts.find(a => a.username.toLowerCase() === uname);
+          if (!acc) return;
+          if ($('loginError')) $('loginError').textContent = '';
+          currentUser = acc;
+          if (acc.assignedLine) activeLineName = acc.assignedLine;
+          else if (getActiveRecord().lines.length) activeLineName = getActiveRecord().lines[0].name;
+          renderAll();
+          showToast(`Masuk sebagai ${acc.name}`);
+        });
+      });
+
+      $('loginForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = ($('loginUsername')?.value || '').trim().toLowerCase();
+        const p = ($('loginPin')?.value || '').trim();
+        const acc = accounts.find(a => a.username.toLowerCase() === u && a.pin === p);
+        if (!acc) {
+          if ($('loginError')) $('loginError').textContent = 'Invalid username or PIN.';
+          return;
+        }
+        if ($('loginError')) $('loginError').textContent = '';
+        currentUser = acc;
+        if (acc.assignedLine) activeLineName = acc.assignedLine;
+        if ($('loginPin')) $('loginPin').value = '';
+        renderAll();
+        const rec = getActiveRecord();
+        const hasAssignedLine = Boolean(acc.assignedLine && rec.lines.some(l => l.name === acc.assignedLine));
+        if (acc.role === 'operator' && !hasAssignedLine) {
+          openFirstLoginSetupModal();
+        } else {
+          showToast(`Welcome, ${acc.name}`);
+        }
+      });
+
+      $('btnOpenLineSetup')?.addEventListener('click', openFirstLoginSetupModal);
+      $('btnCloseLineSetupModal')?.addEventListener('click', closeFirstLoginSetupModal);
+      $('btnLogout')?.addEventListener('click', () => {
+        currentUser = null;
+        isEditingLineInfo = false;
+        renderAll();
+        showToast('Logged out.');
+      });
+
+      // ==================== DUAL-STYLE PARALEL (A/B) ====================
+      $('btnActivateDualStyle')?.addEventListener('click', () => {
+        if (!currentUser) return;
+        const rec = getActiveRecord();
+        const line = rec.lines.find(l => l.name === activeLineName);
+        if (!line) {
+          showToast('Pilih line yang aktif terlebih dahulu.');
+          return;
+        }
+        const info = getLineBaseInfo(line.name);
+        if (info.type !== 'normal') {
+          showToast('Line ini sudah dalam mode Dual-Style.');
+          return;
+        }
+
+        const baseName = line.name;
+        const lineAName = `${baseName}A`;
+        const lineBName = `${baseName}B`;
+        const totalMp = Math.max(2, Number(line.mp) || 2);
+        const mpA = Math.ceil(totalMp / 2);
+        const mpB = Math.max(1, totalMp - mpA);
+        const targetA = calcAutoDailyTarget(mpA, line.wh, line.smv) ?? Math.max(1, Math.round((Number(line.target) || 0) / 2));
+        const targetB = calcAutoDailyTarget(mpB, line.wh, line.smv) ?? Math.max(1, (Number(line.target) || 0) - targetA);
+
+        // 1. Ubah line aktif menjadi sub-line A dengan output tetap aman
+        line.name = lineAName;
+        line.mp = mpA;
+        line.target = targetA;
+        if (!line.startHr) line.startHr = 1;
+        if (!line.endHr) line.endHr = Number(line.wh) || 8;
+
+        // 2. Buat sub-line B paralel mulai dari output 0 (otomatis set startHr dari jam aktif jika di tengah hari)
+        const nowHr = Math.max(1, getActiveHour());
+        const bStartHr = nowHr > 1 ? nowHr : (line.startHr || 1);
+        const bEndHr = Math.max(bStartHr, Number(line.endHr) || Number(line.wh) || 8);
+        const bWh = Math.max(0.5, Math.min(12, Math.round((bEndHr - bStartHr + 1) * 10) / 10));
+        const lineB = {
+          name: lineBName,
+          buyer: line.buyer,
+          style: line.style,
+          leader: line.leader,
+          mp: mpB,
+          smv: line.smv,
+          target: calcAutoDailyTarget(mpB, bWh, line.smv) ?? targetB,
+          wh: bWh,
+          startHr: bStartHr,
+          endHr: bEndHr,
+          hourlyActuals: normalizeHourlyArray([], bWh)
+        };
+        const idx = rec.lines.indexOf(line);
+        rec.lines.splice(idx + 1, 0, lineB);
+
+        // 3. Perbarui referensi assignedLine pada akun terkait
+        accounts.forEach(a => {
+          if (a.assignedLine === baseName) a.assignedLine = lineAName;
+        });
+        if (currentUser.assignedLine === baseName) currentUser.assignedLine = lineAName;
+
+        activeLineName = lineAName;
+        isEditingLineInfo = false;
+        if (!Array.isArray(rec.logs)) rec.logs = [];
+        rec.logs.unshift({
+          line: lineAName,
+          change: `DUAL-STYLE AKTIF (MP:${mpA})`,
+          total: getLineFullDayActual(line),
+          time: new Date().toTimeString().slice(0, 8)
+        });
+        rec.logs.unshift({
+          line: lineBName,
+          change: `SUB-LINE B DIBUAT (MP:${mpB})`,
+          total: 0,
+          time: new Date().toTimeString().slice(0, 8)
+        });
+
+        persistState();
+        renderAll();
+        showToast(`Dual-Style aktif: ${lineAName} (MP:${mpA}) & ${lineBName} (MP:${mpB}).`);
+      });
+
+      document.querySelectorAll('.op-delta-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!confirmPastDateAction('mengubah output tanggal lampau')) return;
+          const delta = Number(btn.dataset.delta);
+          const rec = getActiveRecord();
+          const line = rec.lines.find(l => l.name === activeLineName);
+          if (!line) return;
+          line.hourlyActuals = normalizeHourlyArray(line.hourlyActuals, line.wh);
+          const maxSlot = line.hourlyActuals.length;
+          const targetHr = Math.min(maxSlot, Math.max(1, selectedInputHour || Math.floor(getActiveHour())));
+          const activeIdx = targetHr - 1;
+          const prevVal = Number(line.hourlyActuals[activeIdx]) || 0;
+          const nextVal = Math.max(0, prevVal + delta);
+          const diff = nextVal - prevVal;
+          line.hourlyActuals[activeIdx] = nextVal;
+          const displayHrLog = Math.max(1, Math.floor(Number(line.startHr) || 1)) + activeIdx;
+          if (!Array.isArray(rec.logs)) rec.logs = [];
+          rec.logs.unshift({
+            line: line.name,
+            change: diff >= 0 ? `+${diff} (HR ${displayHrLog} · ${getHourTimeRange(displayHrLog)})` : `${diff} (HR ${displayHrLog} · ${getHourTimeRange(displayHrLog)})`,
+            total: getLineFullDayActual(line),
+            time: new Date().toTimeString().slice(0, 8)
+          });
+          persistState();
+          renderAll();
+          const cnt = $('opActualCount');
+          if (cnt) {
+            cnt.classList.remove('counter-bump');
+            void cnt.offsetWidth;
+            cnt.classList.add('counter-bump');
+          }
+        });
+      });
+
+      // Auto-calculate Daily Target on Edit Line Info inputs
+      ['editMp', 'editWh', 'editSmv'].forEach(id => {
+        $(id)?.addEventListener('input', () => {
+          if (!isEditingLineInfo) return;
+          const auto = calcAutoDailyTarget($('editMp')?.value, $('editWh')?.value, $('editSmv')?.value);
+          if (auto !== null && $('editTarget')) {
+            $('editTarget').value = auto;
+          }
+        });
+      });
+
+      // Hitung otomatis Work Hours (WH) & Daily Target dari rentang Mulai Jam Ke- s.d. Sampai Jam Ke-
+      ['editStartHr', 'editEndHr'].forEach(id => {
+        $(id)?.addEventListener('input', () => {
+          if (!isEditingLineInfo) return;
+          const sHr = parseDecimal($('editStartHr')?.value, NaN);
+          const eHr = parseDecimal($('editEndHr')?.value, NaN);
+          if (Number.isFinite(sHr) && Number.isFinite(eHr) && eHr >= sHr) {
+            const rawDur = (sHr % 1 === 0 && eHr % 1 === 0) ? (eHr - sHr + 1) : (eHr - sHr);
+            const dur = Math.max(0.5, Math.min(12, Math.round(rawDur * 10) / 10));
+            if ($('editWh')) $('editWh').value = dur;
+            const auto = calcAutoDailyTarget($('editMp')?.value, dur, $('editSmv')?.value);
+            if (auto !== null && $('editTarget')) $('editTarget').value = auto;
+          }
+        });
+      });
+
+      $('btnToggleEditLineInfo')?.addEventListener('click', () => {
+        const rec = getActiveRecord();
+        const line = rec.lines.find(l => l.name === activeLineName);
+        if (!line) {
+          showToast('No active line selected.');
+          return;
+        }
+        if (!isEditingLineInfo && !confirmPastDateAction('mengedit info tanggal lampau')) return;
+        isEditingLineInfo = !isEditingLineInfo;
+        renderOperatorHub();
+        if (isEditingLineInfo) {
+          $('editBuyer')?.focus();
+        }
+      });
+
+      $('lineInfoForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!isEditingLineInfo) return;
+        const rec = getActiveRecord();
+        const line = rec.lines.find(l => l.name === activeLineName);
+        if (!line) {
+          showToast('No active line found to update.');
+          return;
+        }
+
+        const nextBuyer = ($('editBuyer')?.value || '').trim().toUpperCase();
+        const nextStyle = ($('editStyle')?.value || '').trim().toUpperCase();
+        const nextLeader = ($('editLeader')?.value || '').trim();
+        const parsedMp = parseInt($('editMp')?.value, 10);
+        const parsedTarget = parseInt($('editTarget')?.value, 10);
+        const parsedSmv = parseDecimal($('editSmv')?.value, line.smv);
+        const parsedWh = parseDecimal($('editWh')?.value, line.wh);
+        const parsedStartHr = parseDecimal($('editStartHr')?.value, line.startHr || 1);
+        const parsedEndHr = parseDecimal($('editEndHr')?.value, line.endHr || parsedWh);
+
+        line.buyer = nextBuyer || line.buyer;
+        line.style = nextStyle || line.style;
+        line.leader = nextLeader || line.leader;
+        line.mp = Number.isFinite(parsedMp) && parsedMp >= 1 ? parsedMp : line.mp;
+        line.smv = Math.max(0.1, parsedSmv);
+        line.target = Number.isFinite(parsedTarget) && parsedTarget >= 1 ? parsedTarget : line.target;
+        line.startHr = Math.max(1, parsedStartHr);
+        line.endHr = Math.max(line.startHr, parsedEndHr);
+        line.wh = Math.min(12, Math.max(0.5, parsedWh));
+        line.hourlyActuals = normalizeHourlyArray(line.hourlyActuals, line.wh);
+
+        if (!Array.isArray(rec.logs)) rec.logs = [];
+        rec.logs.unshift({
+          line: line.name,
+          change: `INFO UPDATED (${line.wh}h)`,
+          total: getLineFullDayActual(line),
+          time: new Date().toTimeString().slice(0, 8)
+        });
+
+        isEditingLineInfo = false;
+        persistState();
+        renderAll();
+        showToast(`${line.name} information saved.`);
+      });
+
+      // Two-step Reset Confirmation
+      $('btnResetLine')?.addEventListener('click', () => {
+        const line = getActiveRecord().lines.find(l => l.name === activeLineName);
+        if (!line) return;
+        if ($('resetConfirmText')) {
+          const isPast = activeDate < getTodayKey();
+          $('resetConfirmText').textContent = isPast
+            ? `PERINGATAN ARSIP: Anda akan mereset output ${line.name} pada tanggal LAMPAU (${formatDateReadable(activeDate)}) menjadi 0 PCS!`
+            : `Reset output for ${line.name} on ${formatDateReadable(activeDate)} to 0 PCS?`;
+        }
+        $('resetConfirmModal')?.classList.remove('hidden');
+        $('resetConfirmModal')?.classList.add('flex');
+      });
+      $('btnCancelReset')?.addEventListener('click', () => {
+        $('resetConfirmModal')?.classList.add('hidden');
+        $('resetConfirmModal')?.classList.remove('flex');
+      });
+      $('btnConfirmReset')?.addEventListener('click', () => {
+        const rec = getActiveRecord();
+        const line = rec.lines.find(l => l.name === activeLineName);
+        if (line) {
+          line.hourlyActuals = normalizeHourlyArray([], line.wh);
+          rec.logs.unshift({
+            line: line.name,
+            change: 'RESET TO 0',
+            total: 0,
+            time: new Date().toTimeString().slice(0, 8)
+          });
+          persistState();
+          renderAll();
+          showToast(`${line.name} output reset to 0.`);
+        }
+        $('resetConfirmModal')?.classList.add('hidden');
+        $('resetConfirmModal')?.classList.remove('flex');
+      });
+
+      // Two-step Delete Line Confirmation (Admin Only)
+      $('btnDeleteLine')?.addEventListener('click', () => {
+        if (!currentUser || currentUser.role !== 'admin') return;
+        const line = getActiveRecord().lines.find(l => l.name === activeLineName);
+        if (!line) return;
+        if ($('deleteLineText')) {
+          $('deleteLineText').textContent = `Delete ${line.name} on ${formatDateReadable(activeDate)}? Assigned Line Leaders will become Unassigned.`;
+        }
+        $('deleteLineModal')?.classList.remove('hidden');
+        $('deleteLineModal')?.classList.add('flex');
+      });
+      $('btnCancelDeleteLine')?.addEventListener('click', () => {
+        $('deleteLineModal')?.classList.add('hidden');
+        $('deleteLineModal')?.classList.remove('flex');
+      });
+      $('btnConfirmDeleteLine')?.addEventListener('click', () => {
+        if (!currentUser || currentUser.role !== 'admin') return;
+        const rec = getActiveRecord();
+        const idx = rec.lines.findIndex(l => l.name === activeLineName);
+        if (idx !== -1) {
+          const removedName = rec.lines[idx].name;
+          const removedInfo = getLineBaseInfo(removedName);
+          rec.lines.splice(idx, 1);
+
+          // Cek apakah masih ada pasangan sub-line (Dual-Style A/B) yang tersisa
+          let mergedToName = null;
+          if (removedInfo.type === 'dual') {
+            const siblings = rec.lines.filter(l => {
+              const inf = getLineBaseInfo(l.name);
+              return inf.type === removedInfo.type && inf.base === removedInfo.base;
+            });
+            if (siblings.length === 1) {
+              const remaining = siblings[0];
+              const oldRemainingName = remaining.name;
+              remaining.name = removedInfo.base;
+              mergedToName = remaining.name;
+
+              // Pindahkan assignedLine akun Line Leader dari sub-line lama ke nama line normal
+              accounts.forEach(a => {
+                if (a.assignedLine === oldRemainingName || a.assignedLine === removedName) {
+                  a.assignedLine = removedInfo.base;
+                }
+              });
+              if (currentUser.assignedLine === oldRemainingName || currentUser.assignedLine === removedName) {
+                currentUser.assignedLine = removedInfo.base;
+              }
+            }
+          }
+
+          if (!mergedToName) {
+            accounts.forEach(a => {
+              if (a.assignedLine === removedName) a.assignedLine = null;
+            });
+          }
+
+          if (!Array.isArray(rec.logs)) rec.logs = [];
+          rec.logs.unshift({
+            line: mergedToName || removedName,
+            change: mergedToName ? `LINE DELETED (${removedName} -> ${mergedToName})` : 'LINE DELETED',
+            total: mergedToName ? getLineFullDayActual(rec.lines.find(l => l.name === mergedToName)) : 0,
+            time: new Date().toTimeString().slice(0, 8)
+          });
+          activeLineName = mergedToName || (rec.lines.length ? rec.lines[0].name : '');
+          isEditingLineInfo = false;
+          persistState();
+          renderAll();
+          showToast(mergedToName ? `${removedName} deleted. Remaining line renamed to ${mergedToName}.` : `${removedName} deleted.`);
+        }
+        $('deleteLineModal')?.classList.add('hidden');
+        $('deleteLineModal')?.classList.remove('flex');
+      });
+
+      // Accounts Modal
+      $('btnOpenAccounts')?.addEventListener('click', () => {
+        renderAccountsModalList();
+        $('accountsModal')?.classList.remove('hidden');
+        $('accountsModal')?.classList.add('flex');
+      });
+      $('btnCloseAccountsModal')?.addEventListener('click', () => {
+        $('accountsModal')?.classList.add('hidden');
+        $('accountsModal')?.classList.remove('flex');
+      });
+      $('createAccountForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = ($('newAccUser')?.value || '').trim().toLowerCase();
+        const pin = ($('newAccPin')?.value || '').trim();
+        const name = ($('newAccName')?.value || '').trim();
+        const role = $('newAccRole')?.value || 'operator';
+        const errEl = $('accFormError');
+
+        if (!username || !pin || !name) {
+          if (errEl) errEl.textContent = 'Username, PIN, and Name are required.';
+          return;
+        }
+        if (accounts.some(a => a.username.toLowerCase() === username)) {
+          if (errEl) errEl.textContent = `Username "${username}" already exists.`;
+          return;
+        }
+        if (errEl) errEl.textContent = '';
+
+        accounts.push({ username, pin, name, role, assignedLine: null });
+        persistState();
+        e.target.reset();
+        renderAccountsModalList();
+        showToast(`Account ${username} (${role === 'admin' ? 'Admin IE' : 'Line Leader'}) created.`);
+      });
+
+      // First-Login Setup Modal
+      $('firstLoginSetupForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!currentUser) return;
+        const rawLine = ($('setupLineInput')?.value || '').trim().toUpperCase();
+        if (!rawLine) return;
+        const rec = getActiveRecord();
+        let line = rec.lines.find(l => l.name.toUpperCase() === rawLine);
+        const isNewLine = !line;
+
+        const buyer = ($('setupBuyer')?.value || '').trim().toUpperCase() || 'BUYER';
+        const style = ($('setupStyle')?.value || '').trim().toUpperCase() || 'STYLE';
+        const mp = Math.max(1, parseInt($('setupMp')?.value, 10) || 25);
+        const smv = Math.max(0.1, parseDecimal($('setupSmv')?.value, 12));
+        const wh = Math.min(12, Math.max(0.5, parseDecimal($('setupWh')?.value, 8)));
+        const fallbackTarget = calcAutoDailyTarget(mp, wh, smv) ?? 400;
+        const target = Math.max(1, parseInt($('setupTarget')?.value, 10) || fallbackTarget);
+
+        if (isNewLine) {
+          line = {
+            name: rawLine,
+            buyer,
+            style,
+            leader: currentUser.name,
+            mp,
+            smv,
+            target,
+            wh,
+            hourlyActuals: normalizeHourlyArray([], wh)
+          };
+          rec.lines.push(line);
+        } else {
+          line.buyer = buyer;
+          line.style = style;
+          line.leader = currentUser.name;
+          line.mp = mp;
+          line.smv = smv;
+          line.target = target;
+          line.wh = wh;
+          line.hourlyActuals = normalizeHourlyArray(line.hourlyActuals, wh);
+        }
+
+        currentUser.assignedLine = line.name;
+        const accInList = accounts.find(a => a.username.toLowerCase() === currentUser.username.toLowerCase());
+        if (accInList) accInList.assignedLine = line.name;
+
+        activeLineName = line.name;
+        rec.logs.unshift({
+          line: line.name,
+          change: `FIRST LOGIN SETUP (${currentUser.name})`,
+          total: getLineFullDayActual(line),
+          time: new Date().toTimeString().slice(0, 8)
+        });
+        persistState();
+        closeFirstLoginSetupModal();
+        renderAll();
+        showToast(isNewLine ? `${line.name} created for ${currentUser.name}.` : `${line.name} configured for ${currentUser.name}.`);
+      });
+
+      // ==================== BOOT ====================
+      try {
+        loadLocalRelease();
+        updateClock();
+        setInterval(updateClock, 1000);
+        setMode('dashboard');
+      } catch (err) {
+        console.error('Boot error:', err);
+        showToast('Terjadi kesalahan saat memuat aplikasi. Silakan muat ulang halaman.');
+      }
+    })();
+  </script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
